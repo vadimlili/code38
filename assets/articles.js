@@ -32,6 +32,18 @@ window.TOPICS = [
 
 window.ARTICLES = [
   {
+    id: "grain-blockade",
+    title: "Врожай є, Одеси немає: чому вагони не замінять порт",
+    file: "articles/economy/grain-blockade.html",
+    topic: "economy",
+    tags: ["агроекспорт", "блокада портів", "зерно", "НБУ"],
+    date: "2026-12-12",
+    lang: "uk",
+    read: 10,
+    excerpt: "Одеса возила до 6 млн т на місяць, залізниця й Дунай — до 2,5. Хто платить за різницю і чому головний удар блокади припаде на посівну 2027 року."
+  },
+
+  {
     id: "realpolitik",
     title: "Геополітика без рожевих окулярів: чому зброю дають не за «хорошу поведінку»",
     file: "articles/geopolitics/realpolitik.html",

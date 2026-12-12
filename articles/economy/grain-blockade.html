@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Врожай є, Одеси немає: чому вагони не замінять порт — CODE38</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f12;
+      --surface:   #13161b;
+      --border:    #1f2329;
+      --muted:     #2a2f38;
+      --text:      #dfe3ea;
+      --text-dim:  #a3a9b4;
+      --accent:    #c8a96e;
+      --accent-lt: #e8c98e;
+      --danger:    #e05c5c;
+      --safe:      #5cb87a;
+      --heading:   #f0f2f5;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 17px; line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+
+    header {
+      border-bottom: 1px solid var(--border); padding: 18px 0;
+      position: sticky; top: 0; background: rgba(13,15,18,0.92);
+      backdrop-filter: blur(12px); z-index: 100;
+    }
+    .header-inner { max-width: 780px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+    .eyebrow span { color: var(--accent); }
+
+    .hero { max-width: 780px; margin: 0 auto; padding: 72px 24px 56px; border-bottom: 1px solid var(--border); }
+    .hero-tag { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 900; color: var(--heading); line-height: 1.15; margin-bottom: 22px; }
+    .hero-sub { font-size: 18px; color: var(--text-dim); font-weight: 300; max-width: 620px; margin-bottom: 32px; line-height: 1.6; }
+    .hero-meta { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--text-dim); letter-spacing: 0.06em; }
+    .hero-meta a { text-decoration: none; }
+    .rights { margin-top: 14px; font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
+    .rights a { text-decoration: none; }
+
+    .content { max-width: 780px; margin: 0 auto; padding: 56px 24px 96px; }
+    .section { margin-bottom: 72px; }
+    .part-label { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 700; color: var(--heading); line-height: 1.25; margin-bottom: 28px; }
+    h3 { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin: 36px 0 12px; }
+    p { margin-bottom: 20px; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--heading); font-weight: 600; }
+    em { color: var(--accent-lt); font-style: italic; }
+    .divider { width: 40px; height: 2px; background: var(--accent); margin: 56px 0; opacity: 0.5; }
+    ul, ol { padding-left: 22px; margin-bottom: 20px; }
+    li { margin-bottom: 10px; }
+
+    blockquote {
+      border-left: 3px solid var(--accent); margin: 32px 0; padding: 20px 28px;
+      background: var(--surface); border-radius: 0 6px 6px 0;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; line-height: 1.6;
+    }
+
+    /* ── картки цифр: значення · джерело · дата · статус ── */
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+      border-radius: 6px; overflow: hidden; margin: 32px 0;
+    }
+    .stat { background: var(--surface); padding: 20px 18px; display: flex; flex-direction: column; }
+    .stat .num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.05; }
+    .stat .num.alert { color: var(--danger); }
+    .stat .lbl { font-size: 13px; color: var(--text); margin-top: 10px; line-height: 1.45; flex: 1; }
+    .stat .meta { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.04em; margin-top: 12px; line-height: 1.5; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1px solid; margin-left: 4px; }
+    .badge.fact  { color: var(--safe);   border-color: rgba(92,184,122,0.4); }
+    .badge.est   { color: var(--accent); border-color: rgba(200,169,110,0.4); }
+    .badge.fcst  { color: #8fa8d8;       border-color: rgba(143,168,216,0.4); }
+
+    /* ── горизонтальні смуги пропускної здатності ── */
+    .bars { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 22px 18px; margin: 32px 0; }
+    .bars-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .bar-row { margin-bottom: 16px; }
+    .bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
+    .bar-head .v { font-family: var(--mono); color: var(--heading); white-space: nowrap; }
+    .bar-track { height: 12px; background: var(--muted); border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+    .bar-fill.dim { background: var(--text-dim); }
+    .bar-fill.alert { background: var(--danger); }
+    .bars-note { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 6px; line-height: 1.6; }
+
+    .callout { border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; margin: 32px 0; background: var(--surface); }
+    .callout::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .callout p { font-size: 15px; margin-bottom: 10px; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout.warning { border-color: rgba(224,92,92,0.35); }
+    .callout.warning::before { color: var(--danger); }
+
+    .chain { font-family: var(--mono); font-size: 13px; color: var(--text-dim); background: var(--muted); padding: 16px 20px; border-radius: 6px; margin: 24px 0; line-height: 2; }
+    .chain span { color: var(--accent); }
+    .chain-title { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--danger); margin-bottom: 4px; }
+
+    .table-wrap { overflow-x: auto; margin: 32px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { color: var(--heading); font-weight: 500; }
+    td.n { font-family: var(--mono); white-space: nowrap; }
+    .down { color: var(--danger); }
+    .up { color: var(--safe); }
+
+    .proposals { counter-reset: p; list-style: none; padding: 0; }
+    .proposals li { counter-increment: p; position: relative; padding: 18px 20px 18px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 12px; font-size: 15.5px; }
+    .proposals li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 20px; top: 18px; font-family: var(--mono); color: var(--accent); font-size: 14px; }
+
+    .sources { margin-top: 72px; border-top: 1px solid var(--border); padding-top: 48px; }
+    .sources h2 { font-size: 1.3rem; margin-bottom: 28px; }
+    .sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    .source-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .source-org { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .source-title { font-size: 14px; font-weight: 600; color: var(--heading); margin-bottom: 6px; line-height: 1.5; }
+    .source-link a { font-family: var(--mono); font-size: 12px; color: var(--text-dim); text-decoration: none; }
+    .source-link a:hover { color: var(--accent-lt); text-decoration: underline; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 13px; color: var(--text-dim); font-family: var(--mono); letter-spacing: 0.04em; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 40px; }
+      .content { padding: 40px 20px 72px; }
+      h1 { font-size: 1.85rem; }
+      .callout, .bars { padding: 18px; }
+      .sources-grid { grid-template-columns: 1fr; }
+      .proposals li { padding-left: 56px; }
+      .stat .num { font-size: 25px; }
+    }
+  </style>
+<!-- seo -->
+<meta name="description" content="Одеса возила до 6 млн т на місяць, залізниця й Дунай — до 2,5. Хто платить за різницю і чому головний удар блокади припаде на посівну 2027 року.">
+<link rel="canonical" href="https://code38.com.ua/articles/economy/grain-blockade.html">
+<meta property="og:site_name" content="CODE38">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Врожай є, Одеси немає: чому вагони не замінять порт">
+<meta property="og:description" content="Одеса возила до 6 млн т на місяць, залізниця й Дунай — до 2,5. Хто платить за різницю і чому головний удар блокади припаде на посівну 2027 року.">
+<meta property="og:url" content="https://code38.com.ua/articles/economy/grain-blockade.html">
+<meta property="og:image" content="https://code38.com.ua/assets/og/grain-blockade.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Врожай є, Одеси немає: чому вагони не замінять порт">
+<meta name="twitter:description" content="Одеса возила до 6 млн т на місяць, залізниця й Дунай — до 2,5. Хто платить за різницю і чому головний удар блокади припаде на посівну 2027 року.">
+<meta name="twitter:image" content="https://code38.com.ua/assets/og/grain-blockade.jpg">
+<link rel="icon" href="https://code38.com.ua/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="CODE38" href="https://code38.com.ua/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Врожай є, Одеси немає: чому вагони не замінять порт", "description": "Одеса возила до 6 млн т на місяць, залізниця й Дунай — до 2,5. Хто платить за різницю і чому головний удар блокади припаде на посівну 2027 року.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "uk", "keywords": "агроекспорт, блокада портів, зерно, НБУ", "author": {"@type": "Person", "name": "vadim.li", "url": "https://code38.com.ua/about.html"}, "publisher": {"@type": "Organization", "name": "CODE38", "url": "https://code38.com.ua/", "logo": {"@type": "ImageObject", "url": "https://code38.com.ua/assets/logo.png"}}, "image": "https://code38.com.ua/assets/og/grain-blockade.jpg", "mainEntityOfPage": "https://code38.com.ua/articles/economy/grain-blockade.html"}</script>
+<script data-goatcounter="https://vadim.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Економічна аналітика · <span>Агроекспорт і блокада портів</span> · 2026</p>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-tag">6 млн тонн на місяць проти 2,5</span>
+    <h1>Врожай є, Одеси немає: чому вагони не замінять порт</h1>
+    <p class="hero-sub">Україна зібрала звичайний урожай і не може його продати. Я розбираю арифметику блокади: скільки везла Одеса, скільки витягують залізниця й Дунай і хто платить за різницю.</p>
+    <div class="hero-meta">
+      <span>≈ 10 хвилин читання</span>
+      <span>Аналітичний матеріал</span>
+      <span>Аграрна економіка</span>
+      <span>Автор: vadim.li · <a href="mailto:vadim.li@gmail.com">vadim.li@gmail.com</a></span>
+    </div>
+    <p class="rights">Використання тексту — лише з дозволу автора. Для запитів: <a href="mailto:vadim.li@gmail.com">vadim.li@gmail.com</a></p>
+  </section>
+
+  <div class="content">
+
+    <!-- ВСТУП -->
+    <div class="section">
+      <p>22 липня 2026 року в порти Великої Одеси не зайшло жодне судно. Такого не було від запуску українського морського коридору. За перше півріччя через ці порти пройшло близько 90% експорту зерна, олійних і продуктів їхньої переробки. Тобто країна мала одну головну трубу, і цю трубу перекрили.</p>
+      <p>Поле при цьому відпрацювало нормально. Мінагро очікує понад 80 млн тонн зерна й олійних, приблизно як торік. Проблема цього року не в тому, що не виросло. Проблема в тому, що вирощене нікуди вивезти.</p>
+      <p>Я поставив собі одне питання: скільки тонн на місяць країна може вивезти без Одеси і що відбувається з різницею. Відповідь у цифрах нижче. Біля кожної ключової цифри я ставлю джерело, дату і статус: <span class="badge fact">факт</span> — зафіксовані дані, <span class="badge est">оцінка</span> — розрахунок галузі чи аналітиків, <span class="badge fcst">прогноз</span> — очікування.</p>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="num alert">87% → 8%</div>
+          <div class="lbl">частка портів Одеси в агроекспорті: торік і в серпні–жовтні 2026</div>
+          <div class="meta">ВАР · 06.11.2026 <span class="badge est">оцінка</span></div>
+        </div>
+        <div class="stat">
+          <div class="num alert">−41%</div>
+          <div class="lbl">агроекспорт у серпні–жовтні: 6,5 млн т проти торішнього періоду</div>
+          <div class="meta">ВАР · 06.11.2026 <span class="badge fact">факт</span></div>
+        </div>
+        <div class="stat">
+          <div class="num">6 vs 2,5</div>
+          <div class="lbl">млн т на місяць: потужність портів Одеси проти залізниці й Дунаю разом</div>
+          <div class="meta">Reuters · ПриватБанк · 2026 <span class="badge est">оцінка</span></div>
+        </div>
+        <div class="stat">
+          <div class="num alert">$70/т</div>
+          <div class="lbl">ціна кукурудзи на воротах господарства в окремих регіонах, мінімум з 2022-го</div>
+          <div class="meta">S&amp;P Global · 26.11.2026 <span class="badge fact">факт</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ЧАСТИНА 01 -->
+    <div class="section">
+      <p class="part-label">Частина 01</p>
+      <h2>Хроніка: як експорт упав за три тижні</h2>
+
+      <p>З липня Росія масовано б'є по портах Великої Одеси і суднах, які до них ідуть. Від початку року Адміністрація морських портів зафіксувала 160 атак на портову інфраструктуру, 87 — на цивільні судна в портах і 68 — у морському коридорі. Влітку інтенсивність різко зросла.</p>
+      <p>Результат проявився одразу. У перші два тижні серпня експорт зерна впав на 75% у річному вимірі. За 1–21 серпня Україна вивезла 539 тис. тонн проти 1,73 млн тонн роком раніше, тобто втричі менше.</p>
+      <p>Далі ситуація стабілізувалася, але на значно нижчому рівні. За серпень–жовтень вивезли 6,5 млн тонн основної агропродукції. Це на 4,6 млн тонн менше, ніж торік, і близько 4 млн тонн із цього недобору припадає на зерно.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Період</th><th>2026</th><th>Рік тому</th><th>Зміна</th></tr></thead>
+          <tbody>
+            <tr><td>Зерно, 1–21 серпня</td><td class="n">0,54 млн т</td><td class="n">1,73 млн т</td><td class="n down">−69%</td></tr>
+            <tr><td>Агроекспорт, серпень–жовтень</td><td class="n">6,5 млн т</td><td class="n">≈11,1 млн т</td><td class="n down">−41%</td></tr>
+            <tr><td>Агроекспорт, листопад</td><td class="n">2,94 млн т</td><td class="n">≈4,7 млн т</td><td class="n down">−37%</td></tr>
+            <tr><td>Кукурудза, листопад</td><td class="n">0,67 млн т</td><td class="n">—</td><td class="n down">−64%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Листопад часто подають як відновлення: експорт зріс на 20% до жовтня і став найбільшим за чотири місяці. Але порівнювати треба з минулим листопадом, а до нього це мінус 37%. До того ж приріст у портах Одеси забезпечила здебільшого соняшникова олія. Масове перевезення зерна морем так і не відновилося, а наприкінці листопада знову були атаки на зернові судна, що виходили з Великої Одеси.</p>
+
+      <div class="callout" data-label="Маркер, який легко пропустити">
+        <p>16 листопада агентство Platts перенесло базис котирування чорноморської соняшникової олії з Великої Одеси на Ізмаїл і Рені. Ринок рахує ціну там, де товар реально відвантажують. Коли світовий бенчмарк переїжджає з твого головного порту на річку, це вже не тимчасовий збій, а нова географія торгівлі.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ЧАСТИНА 02 -->
+    <div class="section">
+      <p class="part-label">Частина 02</p>
+      <h2>Арифметика труби: чому Дунай не стане другою Одесою</h2>
+
+      <p>Найпоширеніша теза цього літа звучала так: «У 2022-му вже переорієнтувалися на Дунай і залізницю, переорієнтуємося й зараз». Я перевірив її на пропускній здатності, і вона не витримує перевірки.</p>
+
+      <div class="bars">
+        <div class="bars-title">Скільки агроекспорту можна вивезти за місяць, млн т</div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Порти Великої Одеси, потужність</span><span class="v">до 6,0</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Морський агроекспорт до блокади, факт</span><span class="v">4–5</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Фактичний агроекспорт усіма шляхами, листопад 2026</span><span class="v">2,94</span></div>
+          <div class="bar-track"><div class="bar-fill dim" style="width:49%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Залізниця + Дунай, оцінка ПриватБанку (осінь)</span><span class="v">≈2,5</span></div>
+          <div class="bar-track"><div class="bar-fill alert" style="width:42%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Залізниця + Дунай, оцінка серпня</span><span class="v">≈1,5</span></div>
+          <div class="bar-track"><div class="bar-fill alert" style="width:25%"></div></div>
+        </div>
+        <p class="bars-note">Джерела: Reuters (Мінагро, Укрзалізниця), ВАР, ПриватБанк, УкрАгроКонсалт. Оцінки альтернатив різняться: ВАР у липні давала 1,7 млн т на місяць.</p>
+      </div>
+
+      <p>Навіть найоптимістичніша оцінка альтернативних маршрутів дає приблизно половину того, що Україна вивозила морем до блокади, і менше половини потужності Одеси. Залізниця та Дунай уже працюють на межі, а не стоять у резерві. Від серпня до жовтня залізниця перевезла 45% агроекспорту, дунайські порти — 37%.</p>
+
+      <h3>01 · Дунай обмежений водою і тривогами</h3>
+      <p>У 2022 році Дунай допоміг, бо річка була повноводна. Цього літа рівень води опускався до рекордно низького. Ізмаїл теж атакують. У серпні Reuters описав день, коли в дунайських портах розвантажили лише дев'ять вагонів, бо майже весь час тривала повітряна тривога.</p>
+
+      <h3>02 · Залізниця подорожчала саме тоді, коли стала головним шляхом</h3>
+      <p>З 1 серпня вантажні тарифи Укрзалізниці проіндексували на 30%. Пошкодження мосту в Маяках на Одещині відрізало частину регіонів від прямого сполучення, і там альтернативний маршрут подорожчав ще приблизно на $30 за тонну.</p>
+
+      <h3>03 · Обсяг важить більше за напрямок</h3>
+      <p>Зерно — дешевий і об'ємний товар. Його вигідно возити кораблем на 30–60 тисяч тонн, а не вагоном на 65–70. Тому порт неможливо замінити кількома меншими маршрутами: щоб замінити один балкер на 50 тисяч тонн, потрібно близько 750 вагонів, і кожен треба вчасно розвантажити на кордоні.</p>
+
+      <div class="callout warning" data-label="Статус цифри · чому оцінки розходяться">
+        <p>Пропускну здатність альтернативних маршрутів у серпні оцінювали в 1,5 млн т на місяць, восени — у 2,5. Це не помилка, а результат: за кілька місяців галузь розширила маршрути. Але навіть верхня оцінка залишається вдвічі нижчою за довоєнний морський потік. Тому я беру 2,5 як стелю, а не як базовий сценарій.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ЧАСТИНА 03 -->
+    <div class="section">
+      <p class="part-label">Частина 03</p>
+      <h2>Хто платить різницю: фермер, а не покупець</h2>
+
+      <p>Ціну, яку отримує український аграрій, формують за простою формулою: світова ціна мінус доставка. Світова ціна цього літа зросла: зниження поставок із Чорного моря підняло пшеничні ф'ючерси в Чикаго, а в серпні пшениця в Єгипті сягнула рекордних $314 за тонну. Але вартість доставки в Україні зросла ще сильніше, тож фермеру дісталася не вигода, а збиток.</p>
+
+      <div class="chain">
+        <span class="chain-title">Як дорога логістика з'їдає ціну</span>
+        Світова ціна <span>↑</span> → доставка через Дунай <span>+$70/т</span> → світовий ринок компенсує <span>$20–25/т</span> → <span>≈$50/т</span> вираховують із закупівельної ціни → фермер продає нижче собівартості
+      </div>
+
+      <p>Розрахунок «НІБУЛОНу»: маршрут через Дунай дорожчий за одеський приблизно на $70 за тонну, а зростання світових цін покрило лише $20–25. Близько $50 за тонну залишаються всередині українського ланцюга й тиснуть на закупівельну ціну. Тарифи на елеваторні послуги в мережі компанії зросли в середньому на 40–60%. Доставка пшениці до румунської Констанци в окремих випадках коштує $60–70 за тонну, і цього достатньо, щоб з'їсти всю маржу виробника.</p>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="num alert">−31%</div>
+          <div class="lbl">продовольча пшениця 2 класу в центрі: з 9 200 до 6 400 грн/т за три тижні (16.07–06.08)</div>
+          <div class="meta">УКАБ · серпень 2026 <span class="badge fact">факт</span></div>
+        </div>
+        <div class="stat">
+          <div class="num alert">−$15/т</div>
+          <div class="lbl">пшениця продається нижче собівартості; ячмінь — більш ніж на $40</div>
+          <div class="meta">УКАБ · серпень 2026 <span class="badge est">оцінка</span></div>
+        </div>
+        <div class="stat">
+          <div class="num">$3 млрд</div>
+          <div class="lbl">втрати аграріїв через дорожчу логістику</div>
+          <div class="meta">ВАР · серпень 2026 <span class="badge est">оцінка</span></div>
+        </div>
+      </div>
+
+      <p>Наприкінці листопада трейдери казали S&amp;P Global, що український ринок фактично перестав реагувати на світовий, поки діють логістичні обмеження. По той бік кордону, у Румунії, продавці називали ціни нормальними. Те саме зерно в одного фермера приносить прибуток, а у фермера за сотню кілометрів від нього — збиток. Різниця між ними лише в тому, з якого боку кордону стоїть елеватор.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ЧАСТИНА 04 -->
+    <div class="section">
+      <p class="part-label">Частина 04</p>
+      <h2>Від елеватора до ВВП</h2>
+
+      <p>Агросектор — це не одна з галузей, а головне джерело валюти для країни. Сільське господарство дає близько 60% експортної виручки України. Коли падає агроекспорт, страждають не лише фермери, а й платіжний баланс, гривня і бюджет.</p>
+      <p>Ще в липні НБУ оцінив, що до кінця року через блокаду країна недоотримає близько $2,5 млрд валютної виручки. У жовтні регулятор змінив прогноз на 2026 рік зі зростання ВВП на 1,8% на спад на 0,4%. Реальний ВВП у третьому кварталі впав на 0,5% у річному вимірі. Серед головних причин НБУ назвав блокаду морських портів і удари по виробництву та логістиці. Найбільше постраждали металурги й гірничо-збагачувальні комбінати: їм порт потрібен навіть більше, ніж аграріям.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Показник</th><th>До блокади</th><th>Тепер</th><th>Статус</th></tr></thead>
+          <tbody>
+            <tr><td>Прогноз ВВП-2026, НБУ</td><td class="n">+1,8%</td><td class="n down">−0,4%</td><td><span class="badge fcst">прогноз</span></td></tr>
+            <tr><td>Прогноз інфляції-2026, НБУ</td><td class="n">10,0%</td><td class="n down">12,5%</td><td><span class="badge fcst">прогноз</span></td></tr>
+            <tr><td>Експорт зерна, сезон 2026/27</td><td class="n">38 млн т (2025/26)</td><td class="n down">24,6 млн т</td><td><span class="badge fcst">прогноз</span></td></tr>
+            <tr><td>Експорт товарів, III квартал, тонни</td><td class="n">24,1 млн т</td><td class="n down">17,1 млн т</td><td><span class="badge fact">факт</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Окремо стоїть проблема зберігання. Сховища в Україні вміщують близько 59 млн тонн, а врожай перевищує 80 млн. Мінагро ще влітку попереджало, що до кінця осені може не вистачити місця для 11 млн тонн. Зерно, яке не вивезли, лежить на елеваторі, за зберігання платить фермер, а оборотні кошти з цього зерна не повертаються.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ЧАСТИНА 05 -->
+    <div class="section">
+      <p class="part-label">Частина 05</p>
+      <h2>Головна загроза — 2027 рік</h2>
+
+      <p>Найнебезпечніше в цій історії те, що втрати відкладені. Блокада б'є по врожаю 2026 року ціною, а по врожаю 2027 року — грошима на посівну.</p>
+
+      <div class="chain">
+        <span class="chain-title">Відкладений удар</span>
+        Немає продажу <span>→</span> немає обігових коштів <span>→</span> менше посівів навесні <span>→</span> менший урожай-2027 <span>→</span> менше експорту навіть після розблокування портів
+      </div>
+
+      <p>Мінагро в серпні прямо попередило: під наступний урожай площі можуть скоротитися на 5–7 млн гектарів. Для порівняння, під урожай 2026 року засіяли близько 20 млн гектарів зернових і олійних. Тобто йдеться про втрату чверті-третини посівів у країні, де площі під основними культурами вже на 26,8% менші, ніж до війни.</p>
+      <p>У ПриватБанку пояснюють, хто ризикує найбільше. Середні й великі агрохолдинги переживуть цей сезон на власних резервах. Мікро- і малі фермери — ні. Критичний період — лютий–квітень, коли потрібне нове фінансування, а пальне й мастила дорожчають. Якщо блокада триватиме до кінця 2027 року, резерви закінчаться й у великих.</p>
+
+      <blockquote>Блокада не знищує врожай. Вона знищує гроші, з яких мав вирости наступний.</blockquote>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ЧАСТИНА 06 -->
+    <div class="section">
+      <p class="part-label">Частина 06 · Мій висновок</p>
+      <h2>Що з цим робити</h2>
+
+      <p>Мій висновок такий: питання «як вивезти більше» на цьому етапі вже менш важливе, ніж «як дожити до посівної». Логістику швидко не розширити, а обігові кошти можна дати за кілька тижнів. Тому я розставив пріоритети саме в такому порядку.</p>
+
+      <ol class="proposals">
+        <li><strong>Гроші на посівну — до лютого.</strong> Компенсація відсоткових ставок, яку пропонує Мінагро, має запрацювати до весни і бути спрямована на малих і середніх фермерів, яким найважче. Інакше втрату 5–7 млн гектарів ми побачимо вже в статистиці 2027 року.</li>
+        <li><strong>Знизити залізничний тариф для зерна на період блокади.</strong> Індексація на 30% у момент, коли залізниця стала головним експортним шляхом, просто перекладає витрати на фермера. Тимчасова знижка коштує бюджету менше, ніж скорочення посівів.</li>
+        <li><strong>Розшити кордон із боку ЄС.</strong> Пропускна здатність прикордонних переходів і дунайських портів залежить від Румунії, Польщі та Брюсселя не менше, ніж від Києва. Для партнерів це конкретне прохання, яке можна виміряти в тоннах.</li>
+        <li><strong>Продавати не тонни, а вартість.</strong> Соняшникова олія першою повернулася в порти Одеси, бо вона компактна й дорога. Чим більше зерна переробляється всередині країни в олію, шрот, борошно чи корм, тим менше тонн доводиться пропихати крізь вузький маршрут на кожен долар виручки.</li>
+        <li><strong>Чесно рахувати ризики.</strong> Публічна статистика з різних джерел різниться. Державі варто щомісяця публікувати єдиний дашборд пропускної здатності маршрутів із розбивкою «потужність / факт / прогноз», щоб бізнес планував, а не вгадував.</li>
+      </ol>
+
+      <p>Окремо про маршрут через Білорусь до портів Балтії, який періодично обговорюють. Поки що він невизначений, і я не закладаю його в розрахунки. Стратегію не варто будувати на маршруті, який існує лише в заявах.</p>
+    </div>
+
+    <div class="callout" data-label="Методологія">
+      <p>Я використовую дані Мінагро, ВАР, НБУ, УКАБ, «НІБУЛОНу», ПриватБанку, а також звіти Reuters, S&amp;P Global, Bloomberg і УкрАгроКонсалту. Обсяги експорту різняться залежно від того, хто рахує і які товари включено («основна агропродукція», «зерно», «зерно й олійні»), тому порівнюю лише цифри з одного джерела між собою. Торішні значення в таблиці першої частини (≈11,1 і ≈4,7 млн т) я розрахував за опублікованими відсотками падіння. Цифри наведено станом на 12 грудня 2026 року.</p>
+    </div>
+
+    <!-- ДЖЕРЕЛА -->
+    <div class="sources">
+      <h2>Джерела</h2>
+      <div class="sources-grid">
+
+        <div class="source-item">
+          <p class="source-org">Kyiv Post</p>
+          <p class="source-title">Судна не заходять до портів Одеси: що це означає для експорту українського зерна</p>
+          <p class="source-link"><a href="https://www.kyivpost.com/uk/post/82594" target="_blank" rel="noopener">kyivpost.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Громадське</p>
+          <p class="source-title">Ukraine warns grain storage could fill by November as Russian attacks choke exports</p>
+          <p class="source-link"><a href="https://hromadske.ua/en/ukraine/269714-ukraine-warns-grain-storage-could-fill-by-november-as-russian-attacks-choke-exports" target="_blank" rel="noopener">hromadske.ua</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">УкрАгроКонсалт / ВАР</p>
+          <p class="source-title">Частка портів Одеси в агроекспорті України скоротилася з 87% до 8%</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/news/chastka-portiv-odesy-v-agroeksporti-ukrayiny-skorotylasya-z-87-do-8/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">УкрАгроКонсалт</p>
+          <p class="source-title">Ukraine: November agricultural exports rose 20%. The grain corridor is still constrained</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/en/news/ukraine-november-agricultural-exports-rose-20-the-grain-corridor-is-still-constrained/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / Western Producer</p>
+          <p class="source-title">Ukraine 2027 sowing area could fall by quarter as grain exports plunge</p>
+          <p class="source-link"><a href="https://www.producer.com/?p=326673" target="_blank" rel="noopener">producer.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / Western Producer</p>
+          <p class="source-title">Ukraine’s farmers despair as Russia’s Black Sea blockade traps their harvest</p>
+          <p class="source-link"><a href="https://www.producer.com/?p=325680" target="_blank" rel="noopener">producer.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / The Print</p>
+          <p class="source-title">НБУ: $2,5 млрд втраченої валютної виручки; ВАР: $3 млрд втрат аграріїв</p>
+          <p class="source-link"><a href="https://theprint.in/world/ukraines-farmers-despair-as-russias-black-sea-blockade-traps-their-harvest/3013447/" target="_blank" rel="noopener">theprint.in</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / Baird Maritime</p>
+          <p class="source-title">Blocked seaports squeeze Ukrainian corn shipments to half of contracted November volume</p>
+          <p class="source-link"><a href="https://www.bairdmaritime.com/shipping/dry-cargo/bulkers/blocked-seaports-squeeze-ukrainian-corn-shipments-to-half-of-contracted-november-volume" target="_blank" rel="noopener">bairdmaritime.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Kyiv Post</p>
+          <p class="source-title">ПриватБанк: малі фермери — під найбільшим ризиком через блокаду</p>
+          <p class="source-link"><a href="https://www.kyivpost.com/post/89229" target="_blank" rel="noopener">kyivpost.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Kyiv Post / УКАБ</p>
+          <p class="source-title">Падіння закупівельних цін на пшеницю, ячмінь і кукурудзу після блокади</p>
+          <p class="source-link"><a href="https://www.kyivpost.com/post/82580" target="_blank" rel="noopener">kyivpost.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">УкрАгроКонсалт / НІБУЛОН</p>
+          <p class="source-title">Дунайська логістика тисне на закупівельні ціни зерна на $50/т</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/news/dunajsyka-logistyka-tysne-na-zakupivelyni-cziny-zerna-na-50-t-nibulon/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">УкрАгроКонсалт</p>
+          <p class="source-title">Зернова логістика України під тиском: нові тарифи змінюють експортні маршрути</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/news/zernova-logistyka-ukrayiny-pid-tyskom-novi-taryfy-zminyuyuty-eksportni-marshruty/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">S&amp;P Global</p>
+          <p class="source-title">Ukraine corn prices hit lowest since Russia’s 2022 invasion</p>
+          <p class="source-link"><a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/112626-ukraine-corn-prices-hit-lowest-since-russias-2022-invasion" target="_blank" rel="noopener">spglobal.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">S&amp;P Global</p>
+          <p class="source-title">Black Sea grain trade faces fresh setbacks as logistics bottlenecks deepen</p>
+          <p class="source-link"><a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/090126-infographic-black-sea-grain-trade-faces-fresh-setbacks-as-logistics-bottlenecks-deepen" target="_blank" rel="noopener">spglobal.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Bloomberg / Farm Progress</p>
+          <p class="source-title">Ukraine grain exports to slump after Russian strikes on Odesa</p>
+          <p class="source-link"><a href="https://www.farmprogress.com/marketing/ukraine-grain-exports-to-slump-after-russian-strikes-on-odesa" target="_blank" rel="noopener">farmprogress.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Інтерфакс-Україна / НБУ</p>
+          <p class="source-title">NBU cuts forecast: GDP to drop 0.4% in 2026 with 12.5% inflation</p>
+          <p class="source-link"><a href="https://en.interfax.com.ua/news/economic/1228123.html" target="_blank" rel="noopener">interfax.com.ua</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Економічна правда</p>
+          <p class="source-title">Експорт став. Чи вдалося кукурудзі й ріпаковій олії прорвати блокаду портів?</p>
+          <p class="source-link"><a href="https://epravda.com.ua/weeklycharts/eksport-stav-chi-vdalosya-kukurudzi-y-ripakoviy-oliji-prorvati-blokadu-portiv-827021/" target="_blank" rel="noopener">epravda.com.ua</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">АПК-Інформ / Agroportal</p>
+          <p class="source-title">Площі під основними культурами на 26,8% нижчі за довоєнний рівень</p>
+          <p class="source-link"><a href="https://agroportal.ua/en/news/rastenievodstvo/fahivec-nazvav-osnovni-kulturi-ploshchi-pid-yakimi-za-period-viyni-znachno-zmenshilisya" target="_blank" rel="noopener">agroportal.ua</a></p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>Аналітичний матеріал підготовлено на основі відкритих даних · Некомерційне поширення з посиланням — вітається</p>
+</footer>
+
+<script src="../../assets/articles.js?v=8d2473cd"></script>
+<script src="../../assets/site-nav.js?v=1e1226d2"></script>
+</body>
+</html>

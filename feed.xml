@@ -7,7 +7,16 @@
   <language>uk</language>
   <atom:link href="https://code38.com.ua/feed.xml" rel="self" type="application/rss+xml"/>
   <image><url>https://code38.com.ua/assets/logo.png</url><title>CODE38</title><link>https://code38.com.ua/</link></image>
-  <lastBuildDate>Wed, 18 Nov 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Врожай є, Одеси немає: чому вагони не замінять порт</title>
+    <link>https://code38.com.ua/articles/economy/grain-blockade.html</link>
+    <guid isPermaLink="true">https://code38.com.ua/articles/economy/grain-blockade.html</guid>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0000</pubDate>
+    <description>Одеса возила до 6 млн т на місяць, залізниця й Дунай — до 2,5. Хто платить за різницю і чому головний удар блокади припаде на посівну 2027 року.</description>
+    <category>Економіка України</category>
+    <enclosure url="https://code38.com.ua/assets/og/grain-blockade.jpg" length="40238" type="image/jpeg"/>
+  </item>
   <item>
     <title>Країна продавців без каси: чому Україна 15 років відрізана від PayPal і Stripe</title>
     <link>https://code38.com.ua/articles/finance/payments-access.html</link>
