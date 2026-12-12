@@ -146,6 +146,18 @@ window.ARTICLES = [
 
   // ── English translations ──
   {
+    id: "grain-blockade-en",
+    translation: "grain-blockade",
+    title: "The harvest is in, Odesa is out: why rail cars can’t replace a port",
+    file: "articles/economy/grain-blockade-en.html",
+    topic: "economy",
+    tags: ["farm exports", "port blockade", "grain", "NBU"],
+    date: "2026-12-12",
+    lang: "en",
+    read: 10,
+    excerpt: "Odesa shipped up to 6 Mt a month; rail and the Danube manage up to 2.5. Who pays for the gap, and why the blockade’s main blow will land on the 2027 sowing."
+  },
+  {
     id: "payments-access-en",
     translation: "payments-access",
     title: "A country of sellers without a till: why Ukraine has been cut off from PayPal and Stripe for 15 years",

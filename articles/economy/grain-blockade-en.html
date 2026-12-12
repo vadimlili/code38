@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The harvest is in, Odesa is out: why rail cars can’t replace a port — CODE38</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f12;
+      --surface:   #13161b;
+      --border:    #1f2329;
+      --muted:     #2a2f38;
+      --text:      #dfe3ea;
+      --text-dim:  #a3a9b4;
+      --accent:    #c8a96e;
+      --accent-lt: #e8c98e;
+      --danger:    #e05c5c;
+      --safe:      #5cb87a;
+      --heading:   #f0f2f5;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 17px; line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+
+    header {
+      border-bottom: 1px solid var(--border); padding: 18px 0;
+      position: sticky; top: 0; background: rgba(13,15,18,0.92);
+      backdrop-filter: blur(12px); z-index: 100;
+    }
+    .header-inner { max-width: 780px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+    .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--text-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+    .eyebrow span { color: var(--accent); }
+
+    .hero { max-width: 780px; margin: 0 auto; padding: 72px 24px 56px; border-bottom: 1px solid var(--border); }
+    .hero-tag { display: inline-block; font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 900; color: var(--heading); line-height: 1.15; margin-bottom: 22px; }
+    .hero-sub { font-size: 18px; color: var(--text-dim); font-weight: 300; max-width: 620px; margin-bottom: 32px; line-height: 1.6; }
+    .hero-meta { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--mono); font-size: 12px; color: var(--text-dim); letter-spacing: 0.06em; }
+    .hero-meta a { text-decoration: none; }
+    .rights { margin-top: 14px; font-size: 12px; color: var(--text-dim); font-family: var(--mono); }
+    .rights a { text-decoration: none; }
+
+    .content { max-width: 780px; margin: 0 auto; padding: 56px 24px 96px; }
+    .section { margin-bottom: 72px; }
+    .part-label { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3.5vw, 2rem); font-weight: 700; color: var(--heading); line-height: 1.25; margin-bottom: 28px; }
+    h3 { font-size: 14px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin: 36px 0 12px; }
+    p { margin-bottom: 20px; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--heading); font-weight: 600; }
+    em { color: var(--accent-lt); font-style: italic; }
+    .divider { width: 40px; height: 2px; background: var(--accent); margin: 56px 0; opacity: 0.5; }
+    ul, ol { padding-left: 22px; margin-bottom: 20px; }
+    li { margin-bottom: 10px; }
+
+    blockquote {
+      border-left: 3px solid var(--accent); margin: 32px 0; padding: 20px 28px;
+      background: var(--surface); border-radius: 0 6px 6px 0;
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.1rem; line-height: 1.6;
+    }
+
+    /* ── картки цифр: значення · джерело · дата · статус ── */
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+      border-radius: 6px; overflow: hidden; margin: 32px 0;
+    }
+    .stat { background: var(--surface); padding: 20px 18px; display: flex; flex-direction: column; }
+    .stat .num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--accent); line-height: 1.05; }
+    .stat .num.alert { color: var(--danger); }
+    .stat .lbl { font-size: 13px; color: var(--text); margin-top: 10px; line-height: 1.45; flex: 1; }
+    .stat .meta { font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); letter-spacing: 0.04em; margin-top: 12px; line-height: 1.5; }
+    .badge { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 1px 6px; border-radius: 3px; border: 1px solid; margin-left: 4px; }
+    .badge.fact  { color: var(--safe);   border-color: rgba(92,184,122,0.4); }
+    .badge.est   { color: var(--accent); border-color: rgba(200,169,110,0.4); }
+    .badge.fcst  { color: #8fa8d8;       border-color: rgba(143,168,216,0.4); }
+
+    /* ── горизонтальні смуги пропускної здатності ── */
+    .bars { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 22px 22px 18px; margin: 32px 0; }
+    .bars-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .bar-row { margin-bottom: 16px; }
+    .bar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 6px; }
+    .bar-head .v { font-family: var(--mono); color: var(--heading); white-space: nowrap; }
+    .bar-track { height: 12px; background: var(--muted); border-radius: 2px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+    .bar-fill.dim { background: var(--text-dim); }
+    .bar-fill.alert { background: var(--danger); }
+    .bars-note { font-family: var(--mono); font-size: 11px; color: var(--text-dim); margin-top: 6px; line-height: 1.6; }
+
+    .callout { border: 1px solid var(--border); border-radius: 8px; padding: 22px 26px; margin: 32px 0; background: var(--surface); }
+    .callout::before { content: attr(data-label); display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .callout p { font-size: 15px; margin-bottom: 10px; }
+    .callout p:last-child { margin-bottom: 0; }
+    .callout.warning { border-color: rgba(224,92,92,0.35); }
+    .callout.warning::before { color: var(--danger); }
+
+    .chain { font-family: var(--mono); font-size: 13px; color: var(--text-dim); background: var(--muted); padding: 16px 20px; border-radius: 6px; margin: 24px 0; line-height: 2; }
+    .chain span { color: var(--accent); }
+    .chain-title { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--danger); margin-bottom: 4px; }
+
+    .table-wrap { overflow-x: auto; margin: 32px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { color: var(--heading); font-weight: 500; }
+    td.n { font-family: var(--mono); white-space: nowrap; }
+    .down { color: var(--danger); }
+    .up { color: var(--safe); }
+
+    .proposals { counter-reset: p; list-style: none; padding: 0; }
+    .proposals li { counter-increment: p; position: relative; padding: 18px 20px 18px 64px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 12px; font-size: 15.5px; }
+    .proposals li::before { content: counter(p, decimal-leading-zero); position: absolute; left: 20px; top: 18px; font-family: var(--mono); color: var(--accent); font-size: 14px; }
+
+    .sources { margin-top: 72px; border-top: 1px solid var(--border); padding-top: 48px; }
+    .sources h2 { font-size: 1.3rem; margin-bottom: 28px; }
+    .sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+    .source-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .source-org { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .source-title { font-size: 14px; font-weight: 600; color: var(--heading); margin-bottom: 6px; line-height: 1.5; }
+    .source-link a { font-family: var(--mono); font-size: 12px; color: var(--text-dim); text-decoration: none; }
+    .source-link a:hover { color: var(--accent-lt); text-decoration: underline; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; font-size: 13px; color: var(--text-dim); font-family: var(--mono); letter-spacing: 0.04em; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 48px 20px 40px; }
+      .content { padding: 40px 20px 72px; }
+      h1 { font-size: 1.85rem; }
+      .callout, .bars { padding: 18px; }
+      .sources-grid { grid-template-columns: 1fr; }
+      .proposals li { padding-left: 56px; }
+      .stat .num { font-size: 25px; }
+    }
+  </style>
+<!-- seo -->
+<meta name="description" content="Odesa shipped up to 6 Mt a month; rail and the Danube manage up to 2.5. Who pays for the gap, and why the blockade’s main blow will land on the 2027 sowing.">
+<link rel="canonical" href="https://code38.com.ua/articles/economy/grain-blockade-en.html">
+<meta property="og:site_name" content="CODE38">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The harvest is in, Odesa is out: why rail cars can’t replace a port">
+<meta property="og:description" content="Odesa shipped up to 6 Mt a month; rail and the Danube manage up to 2.5. Who pays for the gap, and why the blockade’s main blow will land on the 2027 sowing.">
+<meta property="og:url" content="https://code38.com.ua/articles/economy/grain-blockade-en.html">
+<meta property="og:image" content="https://code38.com.ua/assets/og/grain-blockade-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The harvest is in, Odesa is out: why rail cars can’t replace a port">
+<meta name="twitter:description" content="Odesa shipped up to 6 Mt a month; rail and the Danube manage up to 2.5. Who pays for the gap, and why the blockade’s main blow will land on the 2027 sowing.">
+<meta name="twitter:image" content="https://code38.com.ua/assets/og/grain-blockade-en.jpg">
+<link rel="icon" href="https://code38.com.ua/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://code38.com.ua/articles/economy/grain-blockade-en.html">
+<link rel="alternate" hreflang="uk" href="https://code38.com.ua/articles/economy/grain-blockade.html">
+<link rel="alternate" hreflang="x-default" href="https://code38.com.ua/articles/economy/grain-blockade.html">
+<link rel="alternate" type="application/rss+xml" title="CODE38 (EN)" href="https://code38.com.ua/en/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The harvest is in, Odesa is out: why rail cars can’t replace a port", "description": "Odesa shipped up to 6 Mt a month; rail and the Danube manage up to 2.5. Who pays for the gap, and why the blockade’s main blow will land on the 2027 sowing.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "inLanguage": "en", "keywords": "farm exports, port blockade, grain, NBU", "author": {"@type": "Person", "name": "vadim.li", "url": "https://code38.com.ua/en/about.html"}, "publisher": {"@type": "Organization", "name": "CODE38", "url": "https://code38.com.ua/", "logo": {"@type": "ImageObject", "url": "https://code38.com.ua/assets/logo.png"}}, "image": "https://code38.com.ua/assets/og/grain-blockade-en.jpg", "mainEntityOfPage": "https://code38.com.ua/articles/economy/grain-blockade-en.html"}</script>
+<script data-goatcounter="https://vadim.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="eyebrow">Economic analysis · <span>Farm exports and the port blockade</span> · 2026</p>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-tag">6 million tonnes a month vs 2.5</span>
+    <h1>The harvest is in, Odesa is out: why rail cars can’t replace a port</h1>
+    <p class="hero-sub">Ukraine brought in a normal harvest and can’t sell it. I break down the arithmetic of the blockade: how much Odesa shipped, how much rail and the Danube can carry, and who pays for the gap.</p>
+    <div class="hero-meta">
+      <span>≈ 10 min read</span>
+      <span>Analysis</span>
+      <span>Agricultural economy</span>
+      <span>Author: vadim.li · <a href="mailto:vadim.li@gmail.com">vadim.li@gmail.com</a></span>
+    </div>
+    <p class="rights">Reuse of this text only with the author’s permission. Requests: <a href="mailto:vadim.li@gmail.com">vadim.li@gmail.com</a></p>
+  </section>
+
+  <div class="content">
+
+    <!-- INTRO -->
+    <div class="section">
+      <p>On 22 July 2026 not a single ship entered the ports of Greater Odesa. That had not happened since Ukraine’s maritime corridor opened. In the first half of the year these ports handled around 90% of the country’s exports of grain, oilseeds and processed products. Ukraine had one main pipe, and the pipe was shut.</p>
+      <p>The fields did their job. The Ministry of Agrarian Policy expects more than 80 million tonnes of grain and oilseeds, roughly the same as last year. This year’s problem is not that the crop failed to grow. It is that there is nowhere to ship it.</p>
+      <p>I set myself one question: how many tonnes a month can the country export without Odesa, and what happens to the difference? The answer is in the numbers below. Next to each key figure I give its source, date and status: <span class="badge fact">fact</span> means recorded data, <span class="badge est">estimate</span> means an industry or analyst calculation, <span class="badge fcst">forecast</span> means an expectation.</p>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="num alert">87% → 8%</div>
+          <div class="lbl">Odesa ports’ share of farm exports: last year vs August–October 2026</div>
+          <div class="meta">UGA · 06.11.2026 <span class="badge est">estimate</span></div>
+        </div>
+        <div class="stat">
+          <div class="num alert">−41%</div>
+          <div class="lbl">farm exports in August–October: 6.5 Mt vs the same period last year</div>
+          <div class="meta">UGA · 06.11.2026 <span class="badge fact">fact</span></div>
+        </div>
+        <div class="stat">
+          <div class="num">6 vs 2.5</div>
+          <div class="lbl">Mt a month: Odesa port capacity vs rail and the Danube combined</div>
+          <div class="meta">Reuters · PrivatBank · 2026 <span class="badge est">estimate</span></div>
+        </div>
+        <div class="stat">
+          <div class="num alert">$70/t</div>
+          <div class="lbl">farm-gate corn price in some regions, the lowest since 2022</div>
+          <div class="meta">S&amp;P Global · 26.11.2026 <span class="badge fact">fact</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 01 -->
+    <div class="section">
+      <p class="part-label">Part 01</p>
+      <h2>Timeline: how exports collapsed in three weeks</h2>
+
+      <p>Since July Russia has been striking the ports of Greater Odesa and the ships heading to them on a massive scale. Since the start of the year the Ukrainian Sea Ports Authority has recorded 160 attacks on port infrastructure, 87 on civilian vessels in port and 68 in the maritime corridor. Over the summer the intensity rose sharply.</p>
+      <p>The effect was immediate. In the first two weeks of August grain exports fell 75% year on year. From 1 to 21 August Ukraine shipped 539,000 tonnes against 1.73 million tonnes a year earlier — a third as much.</p>
+      <p>After that things stabilised, but at a much lower level. In August–October the country exported 6.5 million tonnes of its main farm products. That is 4.6 million tonnes less than a year earlier, and about 4 million tonnes of the shortfall is grain.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Period</th><th>2026</th><th>A year earlier</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td>Grain, 1–21 August</td><td class="n">0.54 Mt</td><td class="n">1.73 Mt</td><td class="n down">−69%</td></tr>
+            <tr><td>Farm exports, August–October</td><td class="n">6.5 Mt</td><td class="n">≈11.1 Mt</td><td class="n down">−41%</td></tr>
+            <tr><td>Farm exports, November</td><td class="n">2.94 Mt</td><td class="n">≈4.7 Mt</td><td class="n down">−37%</td></tr>
+            <tr><td>Corn, November</td><td class="n">0.67 Mt</td><td class="n">—</td><td class="n down">−64%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>November is often presented as a recovery: exports rose 20% on October and hit a four-month high. But the right comparison is with last November, and against that it is down 37%. Most of the growth through Odesa came from sunflower oil. Bulk grain shipments by sea never returned, and at the end of November grain ships leaving Greater Odesa were attacked again.</p>
+
+      <div class="callout" data-label="A signal that is easy to miss">
+        <p>On 16 November Platts moved the pricing basis for Black Sea sunflower oil from Greater Odesa to Izmail and Reni. The market prices goods where they are actually loaded. When the global benchmark moves from your main port to a river, this is no longer a temporary disruption. It is a new geography of trade.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 02 -->
+    <div class="section">
+      <p class="part-label">Part 02</p>
+      <h2>The arithmetic of the pipe: why the Danube won’t become a second Odesa</h2>
+
+      <p>The most common line this summer was: “We switched to the Danube and rail in 2022, we’ll switch again now.” I checked it against capacity, and it doesn’t hold up.</p>
+
+      <div class="bars">
+        <div class="bars-title">Farm exports that can leave the country per month, Mt</div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Greater Odesa ports, capacity</span><span class="v">up to 6.0</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Seaborne farm exports before the blockade, actual</span><span class="v">4–5</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:75%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Actual farm exports by all routes, November 2026</span><span class="v">2.94</span></div>
+          <div class="bar-track"><div class="bar-fill dim" style="width:49%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Rail + Danube, PrivatBank estimate (autumn)</span><span class="v">≈2.5</span></div>
+          <div class="bar-track"><div class="bar-fill alert" style="width:42%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>Rail + Danube, August estimate</span><span class="v">≈1.5</span></div>
+          <div class="bar-track"><div class="bar-fill alert" style="width:25%"></div></div>
+        </div>
+        <p class="bars-note">Sources: Reuters (Agriculture Ministry, Ukrzaliznytsia), UGA, PrivatBank, UkrAgroConsult. Estimates of alternative routes vary: in July the UGA put them at 1.7 Mt a month.</p>
+      </div>
+
+      <p>Even the most optimistic estimate of the alternative routes gives about half of what Ukraine used to ship by sea before the blockade, and less than half of Odesa’s capacity. Rail and the Danube are already running at their limit; they are not a reserve. From August to October rail carried 45% of farm exports and the Danube ports 37%.</p>
+
+      <h3>01 · The Danube is limited by water and air-raid alerts</h3>
+      <p>In 2022 the Danube helped because the river was full. This summer the water level fell to a record low. Izmail is under attack too. In August Reuters described a day when only nine rail cars were unloaded at the Danube ports, because an air-raid alert lasted almost the entire time.</p>
+
+      <h3>02 · Rail got more expensive exactly when it became the main route</h3>
+      <p>On 1 August Ukrzaliznytsia raised freight tariffs by 30%. Damage to the bridge at Maiaky in Odesa region cut some areas off from direct rail links, and there the alternative route became about $30 a tonne more expensive still.</p>
+
+      <h3>03 · Volume matters more than direction</h3>
+      <p>Grain is a cheap, bulky commodity. It pays to ship it in a vessel of 30,000–60,000 tonnes, not in a rail car of 65–70. That is why a port cannot be replaced by a handful of smaller routes: replacing one 50,000-tonne bulk carrier takes about 750 rail cars, and every one of them has to be unloaded at the border on time.</p>
+
+      <div class="callout warning" data-label="Figure status · why estimates differ">
+        <p>In August the capacity of alternative routes was estimated at 1.5 Mt a month; in autumn, at 2.5. This is not a mistake but a result: in a few months the industry expanded the routes. Yet even the upper estimate is half the pre-blockade seaborne flow. So I treat 2.5 as a ceiling, not as the base case.</p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 03 -->
+    <div class="section">
+      <p class="part-label">Part 03</p>
+      <h2>Who pays the difference: the farmer, not the buyer</h2>
+
+      <p>The price a Ukrainian farmer gets follows a simple formula: the world price minus delivery. The world price rose this summer: lower Black Sea supply pushed up wheat futures in Chicago, and in August wheat in Egypt hit a record $314 a tonne. But delivery costs in Ukraine rose even faster, so the farmer got a loss rather than a gain.</p>
+
+      <div class="chain">
+        <span class="chain-title">How expensive logistics eat the price</span>
+        World price <span>↑</span> → Danube route <span>+$70/t</span> → world market offsets <span>$20–25/t</span> → <span>≈$50/t</span> comes out of the purchase price → the farmer sells below cost
+      </div>
+
+      <p>NIBULON’s calculation: the Danube route costs about $70 a tonne more than Odesa, and higher world prices covered only $20–25 of that. Around $50 a tonne stays inside the Ukrainian supply chain and pushes down purchase prices. Elevator fees across the company’s network rose by 40–60% on average. Delivering wheat to Romania’s Constanța can cost $60–70 a tonne in some cases, enough to wipe out the producer’s entire margin.</p>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="num alert">−31%</div>
+          <div class="lbl">grade 2 milling wheat in central Ukraine: from 9,200 to 6,400 UAH/t in three weeks (16.07–06.08)</div>
+          <div class="meta">UCAB · August 2026 <span class="badge fact">fact</span></div>
+        </div>
+        <div class="stat">
+          <div class="num alert">−$15/t</div>
+          <div class="lbl">wheat sells below production cost; barley by more than $40</div>
+          <div class="meta">UCAB · August 2026 <span class="badge est">estimate</span></div>
+        </div>
+        <div class="stat">
+          <div class="num">$3 bn</div>
+          <div class="lbl">farmers’ losses from more expensive logistics</div>
+          <div class="meta">UGA · August 2026 <span class="badge est">estimate</span></div>
+        </div>
+      </div>
+
+      <p>At the end of November traders told S&amp;P Global that the Ukrainian market had effectively stopped responding to the world market while logistics restrictions remain. Across the border in Romania, sellers called prices fine. The same grain earns one farmer a profit and a farmer a hundred kilometres away a loss. The only difference is which side of the border the elevator stands on.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 04 -->
+    <div class="section">
+      <p class="part-label">Part 04</p>
+      <h2>From the elevator to GDP</h2>
+
+      <p>Agriculture is not just one sector among many; it is the country’s main source of hard currency. Farming accounts for about 60% of Ukraine’s export revenue. When farm exports fall, it is not only farmers who suffer, but the balance of payments, the hryvnia and the budget.</p>
+      <p>Back in July the National Bank estimated that the blockade would cost the country about $2.5 billion in foreign-currency earnings by the end of the year. In October the regulator changed its 2026 forecast from 1.8% GDP growth to a 0.4% contraction. Real GDP fell 0.5% year on year in the third quarter. Among the main causes the NBU named the seaport blockade and strikes on production and logistics. Steelmakers and iron-ore plants were hit hardest: they need the ports even more than farmers do.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Indicator</th><th>Before the blockade</th><th>Now</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>NBU GDP forecast, 2026</td><td class="n">+1.8%</td><td class="n down">−0.4%</td><td><span class="badge fcst">forecast</span></td></tr>
+            <tr><td>NBU inflation forecast, 2026</td><td class="n">10.0%</td><td class="n down">12.5%</td><td><span class="badge fcst">forecast</span></td></tr>
+            <tr><td>Grain exports, 2026/27 season</td><td class="n">38 Mt (2025/26)</td><td class="n down">24.6 Mt</td><td><span class="badge fcst">forecast</span></td></tr>
+            <tr><td>Goods exports, Q3, tonnes</td><td class="n">24.1 Mt</td><td class="n down">17.1 Mt</td><td><span class="badge fact">fact</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Storage is a separate problem. Ukraine’s storage holds about 59 million tonnes, while the harvest exceeds 80 million. Already in summer the Agriculture Ministry warned that by the end of autumn there might be no room for 11 million tonnes. Grain that wasn’t exported sits in an elevator, the farmer pays for storage, and the working capital tied up in it doesn’t come back.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 05 -->
+    <div class="section">
+      <p class="part-label">Part 05</p>
+      <h2>The real threat is 2027</h2>
+
+      <p>The most dangerous thing in this story is that the losses are deferred. The blockade hits the 2026 harvest through prices, and the 2027 harvest through the money for sowing.</p>
+
+      <div class="chain">
+        <span class="chain-title">The deferred blow</span>
+        No sales <span>→</span> no working capital <span>→</span> less sowing in spring <span>→</span> a smaller 2027 harvest <span>→</span> lower exports even after the ports reopen
+      </div>
+
+      <p>In August the Agriculture Ministry warned plainly that the area sown for the next harvest could shrink by 5–7 million hectares. For comparison, about 20 million hectares of grain and oilseeds were sown for the 2026 harvest. That means losing a quarter to a third of the sown area in a country where the area under major crops is already 26.8% below pre-war levels.</p>
+      <p>PrivatBank explains who is most at risk. Mid-sized and large agribusinesses will ride out this season on their own reserves. Micro and small farmers will not. The critical window is February–April, when new financing is needed and fuel and lubricants are getting more expensive. If the blockade lasts until the end of 2027, even the large players will run out of reserves.</p>
+
+      <blockquote>The blockade doesn’t destroy the harvest. It destroys the money the next harvest was supposed to grow from.</blockquote>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- PART 06 -->
+    <div class="section">
+      <p class="part-label">Part 06 · My conclusion</p>
+      <h2>What to do about it</h2>
+
+      <p>My conclusion is this: at this stage the question “how do we ship more” matters less than “how do we make it to sowing”. Logistics can’t be expanded quickly, but working capital can be provided within weeks. That is why I ranked the priorities in this order.</p>
+
+      <ol class="proposals">
+        <li><strong>Money for sowing — before February.</strong> The interest-rate compensation proposed by the Agriculture Ministry has to be in place before spring and aimed at small and mid-sized farmers, who are struggling most. Otherwise the loss of 5–7 million hectares will show up in the 2027 statistics.</li>
+        <li><strong>Cut the rail tariff for grain for the duration of the blockade.</strong> A 30% increase at the moment rail became the main export route simply shifts the cost onto farmers. A temporary discount costs the budget less than shrinking sown area.</li>
+        <li><strong>Widen the border on the EU side.</strong> The throughput of border crossings and Danube ports depends on Romania, Poland and Brussels as much as on Kyiv. For partners this is a concrete request that can be measured in tonnes.</li>
+        <li><strong>Sell value, not tonnes.</strong> Sunflower oil was the first to return to Odesa’s ports because it is compact and expensive. The more grain is processed at home into oil, meal, flour or feed, the fewer tonnes have to be squeezed through a narrow route for every dollar of revenue.</li>
+        <li><strong>Count the risks honestly.</strong> Public statistics differ from source to source. The state should publish a single monthly dashboard of route capacity, broken down into “capacity / actual / forecast”, so that businesses can plan rather than guess.</li>
+      </ol>
+
+      <p>A separate word on the route through Belarus to the Baltic ports that comes up from time to time. For now it is uncertain, and I don’t include it in my calculations. Strategy shouldn’t be built on a route that exists only in statements.</p>
+    </div>
+
+    <div class="callout" data-label="Methodology">
+      <p>I use data from the Agriculture Ministry, the Ukrainian Grain Association (UGA), the NBU, the Ukrainian Agribusiness Club (UCAB), NIBULON and PrivatBank, as well as reporting by Reuters, S&amp;P Global, Bloomberg and UkrAgroConsult. Export volumes vary depending on who counts and which goods are included (“main farm products”, “grain”, “grain and oilseeds”), so I only compare figures from the same source with each other. The year-earlier values in the Part 01 table (≈11.1 and ≈4.7 Mt) are my own calculation from the published percentage declines. Figures are as of 12 December 2026.</p>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="sources">
+      <h2>Sources</h2>
+      <div class="sources-grid">
+        <div class="source-item">
+          <p class="source-org">Kyiv Post</p>
+          <p class="source-title">Ships are not entering Odesa’s ports: what it means for Ukrainian grain exports</p>
+          <p class="source-link"><a href="https://www.kyivpost.com/uk/post/82594" target="_blank" rel="noopener">kyivpost.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Hromadske</p>
+          <p class="source-title">Ukraine warns grain storage could fill by November as Russian attacks choke exports</p>
+          <p class="source-link"><a href="https://hromadske.ua/en/ukraine/269714-ukraine-warns-grain-storage-could-fill-by-november-as-russian-attacks-choke-exports" target="_blank" rel="noopener">hromadske.ua</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">UkrAgroConsult / UGA</p>
+          <p class="source-title">Odesa ports’ share of Ukraine’s farm exports fell from 87% to 8%</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/news/chastka-portiv-odesy-v-agroeksporti-ukrayiny-skorotylasya-z-87-do-8/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">UkrAgroConsult</p>
+          <p class="source-title">Ukraine: November agricultural exports rose 20%. The grain corridor is still constrained</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/en/news/ukraine-november-agricultural-exports-rose-20-the-grain-corridor-is-still-constrained/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / Western Producer</p>
+          <p class="source-title">Ukraine 2027 sowing area could fall by quarter as grain exports plunge</p>
+          <p class="source-link"><a href="https://www.producer.com/?p=326673" target="_blank" rel="noopener">producer.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / Western Producer</p>
+          <p class="source-title">Ukraine’s farmers despair as Russia’s Black Sea blockade traps their harvest</p>
+          <p class="source-link"><a href="https://www.producer.com/?p=325680" target="_blank" rel="noopener">producer.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / The Print</p>
+          <p class="source-title">NBU: $2.5bn in lost FX earnings; UGA: $3bn in farmer losses</p>
+          <p class="source-link"><a href="https://theprint.in/world/ukraines-farmers-despair-as-russias-black-sea-blockade-traps-their-harvest/3013447/" target="_blank" rel="noopener">theprint.in</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Reuters / Baird Maritime</p>
+          <p class="source-title">Blocked seaports squeeze Ukrainian corn shipments to half of contracted November volume</p>
+          <p class="source-link"><a href="https://www.bairdmaritime.com/shipping/dry-cargo/bulkers/blocked-seaports-squeeze-ukrainian-corn-shipments-to-half-of-contracted-november-volume" target="_blank" rel="noopener">bairdmaritime.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Kyiv Post</p>
+          <p class="source-title">PrivatBank: small farmers most at risk from the blockade</p>
+          <p class="source-link"><a href="https://www.kyivpost.com/post/89229" target="_blank" rel="noopener">kyivpost.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Kyiv Post / UCAB</p>
+          <p class="source-title">Purchase prices for wheat, barley and corn fall after the blockade</p>
+          <p class="source-link"><a href="https://www.kyivpost.com/post/82580" target="_blank" rel="noopener">kyivpost.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">UkrAgroConsult / NIBULON</p>
+          <p class="source-title">Danube logistics push grain purchase prices down by $50/t</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/news/dunajsyka-logistyka-tysne-na-zakupivelyni-cziny-zerna-na-50-t-nibulon/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">UkrAgroConsult</p>
+          <p class="source-title">Ukraine’s grain logistics under pressure: new tariffs reshape export routes</p>
+          <p class="source-link"><a href="https://ukragroconsult.com/news/zernova-logistyka-ukrayiny-pid-tyskom-novi-taryfy-zminyuyuty-eksportni-marshruty/" target="_blank" rel="noopener">ukragroconsult.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">S&amp;P Global</p>
+          <p class="source-title">Ukraine corn prices hit lowest since Russia’s 2022 invasion</p>
+          <p class="source-link"><a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/112626-ukraine-corn-prices-hit-lowest-since-russias-2022-invasion" target="_blank" rel="noopener">spglobal.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">S&amp;P Global</p>
+          <p class="source-title">Black Sea grain trade faces fresh setbacks as logistics bottlenecks deepen</p>
+          <p class="source-link"><a href="https://www.spglobal.com/energy/en/news-research/latest-news/agriculture/090126-infographic-black-sea-grain-trade-faces-fresh-setbacks-as-logistics-bottlenecks-deepen" target="_blank" rel="noopener">spglobal.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Bloomberg / Farm Progress</p>
+          <p class="source-title">Ukraine grain exports to slump after Russian strikes on Odesa</p>
+          <p class="source-link"><a href="https://www.farmprogress.com/marketing/ukraine-grain-exports-to-slump-after-russian-strikes-on-odesa" target="_blank" rel="noopener">farmprogress.com</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Interfax-Ukraine / NBU</p>
+          <p class="source-title">NBU cuts forecast: GDP to drop 0.4% in 2026 with 12.5% inflation</p>
+          <p class="source-link"><a href="https://en.interfax.com.ua/news/economic/1228123.html" target="_blank" rel="noopener">interfax.com.ua</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">Ekonomichna Pravda</p>
+          <p class="source-title">Exports stalled. Did corn and rapeseed oil break through the port blockade?</p>
+          <p class="source-link"><a href="https://epravda.com.ua/weeklycharts/eksport-stav-chi-vdalosya-kukurudzi-y-ripakoviy-oliji-prorvati-blokadu-portiv-827021/" target="_blank" rel="noopener">epravda.com.ua</a></p>
+        </div>
+
+        <div class="source-item">
+          <p class="source-org">APK-Inform / Agroportal</p>
+          <p class="source-title">Area under major crops is 26.8% below pre-war levels</p>
+          <p class="source-link"><a href="https://agroportal.ua/en/news/rastenievodstvo/fahivec-nazvav-osnovni-kulturi-ploshchi-pid-yakimi-za-period-viyni-znachno-zmenshilisya" target="_blank" rel="noopener">agroportal.ua</a></p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>Analysis · vadim.li · Non-commercial sharing with attribution is welcome</p>
+</footer>
+
+<script src="../../assets/articles.js?v=9728937f"></script>
+<script src="../../assets/site-nav.js?v=1e1226d2"></script>
+</body>
+</html>
