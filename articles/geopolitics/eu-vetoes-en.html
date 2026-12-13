@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The veto as a commodity: who stalled Ukraine in the EU in 2022–2026, how, and at what price — CODE38</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f12;--bg2:#101318;--panel:#13161b;--line:#1f2329;--line2:#2a2f38;
+  --text:#dfe3ea;--muted:#b8bec8;--dim:#a3a9b4;--amber:#c8a96e;--amber-dim:#7a6640;
+  --red:#e05c5c;--green:#5cb87a;--blue:#5aa7c8;--violet:#9b8fe0;--grey:#8e95a0;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --serif:'Inter',system-ui,sans-serif;--display:'Playfair Display',Georgia,serif;--heading:#f0f2f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
+a{color:var(--amber);text-decoration:none;border-bottom:1px solid var(--amber-dim)}
+a:hover{color:#e8c98e;border-bottom-color:#e8c98e}
+::selection{background:var(--amber);color:#000}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--amber);width:0;z-index:100}
+
+.topbar{font-family:var(--mono);border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar b{color:var(--amber);font-weight:600}
+
+header.hero{max-width:1080px;margin:0 auto;padding:72px 24px 48px;border-bottom:1px solid var(--line)}
+.stamp{font-family:var(--mono);display:inline-block;border:1.5px solid var(--red);color:var(--red);padding:4px 12px;font-size:12.5px;font-weight:700;letter-spacing:.22em;transform:rotate(-2deg);margin-bottom:28px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+h1{font-family:var(--display);color:var(--heading);font-size:clamp(32px,5.4vw,56px);line-height:1.13;font-weight:900;max-width:940px}
+h1 span{color:var(--amber);font-style:italic}
+.lede{font-size:clamp(17px,2vw,19px);font-weight:300;line-height:1.6;color:var(--muted);max-width:760px;margin-top:28px}
+.meta{font-family:var(--mono);display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.meta div span{display:block;color:var(--dim);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px}
+
+.layout{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+nav.toc{font-family:var(--mono);position:sticky;top:24px;align-self:start;padding-top:56px;font-size:12px}
+nav.toc .h{color:var(--dim);letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;margin-bottom:14px}
+nav.toc ol{list-style:none;border-left:1px solid var(--line)}
+nav.toc li a{display:block;border:0;color:var(--muted);padding:5px 0 5px 14px;margin-left:-1px;border-left:1px solid transparent;line-height:1.4}
+nav.toc li a:hover,nav.toc li a.on{color:var(--amber);border-left-color:var(--amber)}
+nav.toc li a i{font-style:normal;color:var(--dim);margin-right:6px}
+
+main{padding:56px 0 40px;max-width:760px;min-width:0}
+main p{margin-bottom:1.25em}
+main p.serif{font-size:18px;font-weight:300;line-height:1.7}
+.quote{border-left:2px solid var(--amber);padding:6px 0 6px 20px;margin:28px 0;font-family:var(--display);font-style:italic;font-size:22px;line-height:1.45;color:var(--heading)}
+
+section.file{padding-top:56px;margin-top:40px;border-top:1px dashed var(--line2)}
+.fhead{font-family:var(--mono);display:flex;align-items:baseline;gap:14px;margin-bottom:8px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);flex-wrap:wrap}
+.fhead .no{color:var(--amber);font-weight:700}
+.fhead .tag{border:1px solid var(--line2);padding:1px 8px;color:var(--muted)}
+h2{font-family:var(--display);color:var(--heading);font-size:clamp(24px,3vw,32px);line-height:1.22;font-weight:700;margin-bottom:22px}
+h3{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:14px;height:1px;background:var(--amber)}
+
+ul.blind{list-style:none;margin:0 0 1.3em}
+ul.blind li{position:relative;padding-left:26px;margin-bottom:.8em}
+ul.blind li::before{content:"✕";position:absolute;left:0;top:0;color:var(--red);font-weight:700}
+ul.plus{list-style:none;margin:0 0 1.3em}
+ul.plus li{position:relative;padding-left:26px;margin-bottom:.8em}
+ul.plus li::before{content:"+";position:absolute;left:2px;top:0;color:var(--green);font-weight:700}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font-family:var(--display);font-size:24px;color:var(--amber);font-weight:700;line-height:1.2}
+.facts span{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+
+.src{margin:32px 0 8px;border:1px solid var(--line2);background:var(--bg2)}
+.src .sh{font-family:var(--mono);display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line2);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.src .sh em{font-style:normal;color:var(--dim)}
+.src ul{list-style:none;padding:12px 14px}
+.src li{padding:7px 0 7px 22px;position:relative;font-size:13.5px;line-height:1.55;border-bottom:1px dotted var(--line)}
+.src li:last-child{border-bottom:0}
+.src li::before{content:"→";position:absolute;left:0;color:var(--green)}
+.src li small{font-family:var(--mono);display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+.note{border:1px solid var(--line2);background:var(--panel);padding:18px 20px;margin:24px 0;font-size:14.5px;line-height:1.65}
+.note .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.note p:last-child{margin-bottom:0}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+.split div{background:var(--panel);padding:22px}
+.split .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.split p{font-size:14px;margin:0}
+
+/* ledger */
+.ledger{border:1px solid var(--line2);margin:26px 0;font-size:14px}
+.ledger .row{display:grid;grid-template-columns:96px 1fr 1fr;border-bottom:1px solid var(--line)}
+.ledger .row:last-child{border-bottom:0}
+.ledger .row>div{padding:12px 14px;line-height:1.5}
+.ledger .hd{background:var(--bg2);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.ledger .when{font-family:var(--mono);font-size:12px;color:var(--amber)}
+.ledger .when b{display:block;color:var(--text);font-weight:600;margin-top:2px}
+.ledger .got{color:var(--muted);border-left:1px dashed var(--line2)}
+.ledger .got b{color:var(--red);font-weight:600}
+
+/* charts */
+.chart{border:1px solid var(--line2);background:var(--bg2);margin:30px 0;position:relative}
+.chart .ch{font-family:var(--mono);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.chart .ch em{font-style:normal;color:var(--dim)}
+.chart .cb{padding:14px}
+.chart .cap{font-size:13px;color:var(--muted);padding:0 14px 14px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:9px;height:9px;display:inline-block}
+.chip.on{color:var(--heading);border-color:var(--amber)}
+.chip.off{opacity:.4}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gwrap{display:flex}
+.gwrap .scroll{flex:1;min-width:0}
+#ganttL{flex:0 0 92px}
+svg text{font-family:var(--mono)}
+#tip{position:absolute;z-index:20;max-width:320px;background:#0b0d10;border:1px solid var(--amber-dim);padding:12px 14px;font-size:13px;line-height:1.5;color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,.6);display:none}
+#tip .tt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+#tip .tg{color:var(--muted);margin-top:6px}
+#tip .tg b{color:var(--red);font-weight:600}
+#tip .ts{margin-top:8px;font-family:var(--mono);font-size:11.5px}
+#tip .ts a{display:inline-block;margin-right:10px}
+#tip .tx{position:absolute;right:8px;top:4px;cursor:pointer;color:var(--dim);font-family:var(--mono)}
+
+.final{margin:40px 0 0;padding:28px;border:1px solid var(--amber-dim);background:linear-gradient(180deg,rgba(200,169,110,.06),transparent)}
+.final p{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.65;margin:0}
+
+footer{border-top:1px solid var(--line);margin-top:72px}
+footer .in{font-family:var(--mono);max-width:1080px;margin:0 auto;padding:36px 24px 56px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+footer b{color:var(--text)}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:0}
+  nav.toc{display:none}
+  main{padding-top:32px}
+  .split{grid-template-columns:1fr}
+  header.hero{padding-top:48px}
+  body{font-size:15.5px}
+  .ledger .row{grid-template-columns:1fr}
+  .ledger .got{border-left:0;border-top:1px dashed var(--line2)}
+  .ledger .hd{display:none}
+}
+</style>
+<!-- seo -->
+<meta name="description" content="40 blockades by 11 countries: frozen billions for weapons, grain embargoes, vetoes traded for concessions. Who got what, and what it cost Ukraine.">
+<link rel="canonical" href="https://code38.com.ua/articles/geopolitics/eu-vetoes-en.html">
+<meta property="og:site_name" content="CODE38">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The veto as a commodity: who stalled Ukraine in the EU in 2022–2026, how, and at what price">
+<meta property="og:description" content="40 blockades by 11 countries: frozen billions for weapons, grain embargoes, vetoes traded for concessions. Who got what, and what it cost Ukraine.">
+<meta property="og:url" content="https://code38.com.ua/articles/geopolitics/eu-vetoes-en.html">
+<meta property="og:image" content="https://code38.com.ua/assets/og/eu-vetoes-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The veto as a commodity: who stalled Ukraine in the EU in 2022–2026, how, and at what price">
+<meta name="twitter:description" content="40 blockades by 11 countries: frozen billions for weapons, grain embargoes, vetoes traded for concessions. Who got what, and what it cost Ukraine.">
+<meta name="twitter:image" content="https://code38.com.ua/assets/og/eu-vetoes-en.jpg">
+<link rel="icon" href="https://code38.com.ua/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="https://code38.com.ua/articles/geopolitics/eu-vetoes-en.html">
+<link rel="alternate" hreflang="uk" href="https://code38.com.ua/articles/geopolitics/eu-vetoes.html">
+<link rel="alternate" hreflang="x-default" href="https://code38.com.ua/articles/geopolitics/eu-vetoes.html">
+<link rel="alternate" type="application/rss+xml" title="CODE38 (EN)" href="https://code38.com.ua/en/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The veto as a commodity: who stalled Ukraine in the EU in 2022–2026, how, and at what price", "description": "40 blockades by 11 countries: frozen billions for weapons, grain embargoes, vetoes traded for concessions. Who got what, and what it cost Ukraine.", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "en", "keywords": "EU, veto, Hungary, Poland, EU accession, sanctions", "author": {"@type": "Person", "name": "vadim.li", "url": "https://code38.com.ua/en/about.html"}, "publisher": {"@type": "Organization", "name": "CODE38", "url": "https://code38.com.ua/", "logo": {"@type": "ImageObject", "url": "https://code38.com.ua/assets/logo.png"}}, "image": "https://code38.com.ua/assets/og/eu-vetoes-en.jpg", "mainEntityOfPage": "https://code38.com.ua/articles/geopolitics/eu-vetoes-en.html"}</script>
+<script data-goatcounter="https://vadim.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<div id="progress"></div>
+
+<div class="topbar"><div class="in">
+  <div><b>vadim.li</b> / analysis / geopolitics</div>
+  <div>CASE FILE № EU-VETO-2022–2026 · 40 EPISODES</div>
+</div></div>
+
+<header class="hero">
+  <div class="stamp">UNANIMITY</div>
+  <div class="kicker">Ukraine and the EU · A chronicle of blockades</div>
+  <h1>The veto as a commodity: who stalled Ukraine in the EU in 2022–2026, <span>how, and at what price</span></h1>
+  <p class="lede">While Ukraine fights, every major decision in Brussels needs the consent of all 27 capitals. I collected 40 cases in which that consent was withheld — from frozen billions for weapons to embargoes on our grain — and looked at who got what in return and what it cost us.</p>
+  <div class="meta">
+    <div><span>Author</span>vadim.li</div>
+    <div><span>Reading</span>≈ 22 min</div>
+    <div><span>Period</span>Feb 2022 — Dec 2026</div>
+    <div><span>Sources</span>EU Council, Commission, governments, media</div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Contents">
+    <div class="h">// Case contents</div>
+    <ol>
+      <li><a href="#intro"><i>00</i>How unanimity works</a></li>
+      <li><a href="#data"><i>01</i>The chronicle on one screen</a></li>
+      <li><a href="#hungary"><i>02</i>Orbán’s Hungary</a></li>
+      <li><a href="#magyar"><i>03</i>Magyar’s Hungary</a></li>
+      <li><a href="#slovakia"><i>04</i>Slovakia</a></li>
+      <li><a href="#czechia"><i>05</i>Czechia</a></li>
+      <li><a href="#poland"><i>06</i>Poland</a></li>
+      <li><a href="#others"><i>07</i>Other capitals</a></li>
+      <li><a href="#price"><i>08</i>Vetoes for cash</a></li>
+      <li><a href="#russia"><i>09</i>Who benefits</a></li>
+      <li><a href="#cost"><i>10</i>The bill for Ukraine</a></li>
+      <li><a href="#counter"><i>11</i>Without the blockades</a></li>
+      <li><a href="#fair"><i>12</i>The other side’s case</a></li>
+      <li><a href="#outro"><i>∎</i>My conclusion</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div id="intro">
+      <p class="serif">The European Union has a rule that looks like a guarantee of equality in peacetime: sanctions, budget changes, decisions on admitting new members and military payouts from the European Peace Facility all require unanimity. Malta’s vote weighs as much as Germany’s. After 24 February 2022 this rule turned into a marketplace. Any capital that wants something from Brussels can take a Ukraine decision hostage and wait for someone to pay the ransom.</p>
+      <p>I wanted to check how far that claim rests on facts rather than emotions. So I collected every documented episode from 2022 to December 2026 in which an EU member state blocked, delayed or watered down a decision in Ukraine’s favour. I also included unilateral trade bans, border blockades and refusals of military aid. For each episode I recorded the dates, the substance, what the country demanded and what it got, plus a link to the source. Where possible these are documents of the EU Council, the Commission and governments; where not, agencies and outlets citing diplomats.</p>
+      <div class="quote">An EU veto lets you say “no”, but it also gets you a seat at the bargaining table. In most of the episodes I examined, the bargaining ended with a concession to whoever was blocking.</div>
+      <p>Two caveats up front. First, “stalling” is not the same as “being an enemy”. Poland has blocked our grain for years and is at the same time the main logistics hub for weapons. Belgium stopped a €140 billion loan, yet passes on to Ukraine the taxes on profits from frozen Russian assets. I keep these cases apart and say separately where, in my view, a country is protecting its own producers and where it is playing into Moscow’s hands. Second, I have no access to closed minutes. Everything here can be checked via the links.</p>
+    </div>
+
+    <section class="file" id="data">
+      <div class="fhead"><span class="no">FILE 01</span><span class="tag">Data</span><span>40 episodes · 11 countries</span></div>
+      <h2>The chronicle on one screen</h2>
+      <p>Below are all the episodes on a single timeline. Each row is a country, each bar a blockade from the first refusal to the lifting of the veto. If the blockade is still in place, the bar runs to the right edge. Colour shows the type of decision. Hover over or tap a bar to see details and the source. The filters at the top let you keep only money, only sanctions and so on.</p>
+
+      <div class="chart" id="ganttBox">
+        <div class="ch"><span>// Chart 1 · Chronicle of blockades</span><em>2022–2026</em></div>
+        <div class="cb">
+          <div class="chips" id="typeChips"></div>
+          <div class="gwrap"><svg id="ganttL" aria-hidden="true"></svg><div class="scroll" id="gscroll"><svg id="gantt" role="img" aria-label="Chronicle of blocked EU decisions on Ukraine by country"></svg></div></div>
+        </div>
+        <div class="cap">A diamond marks a one-day event (a visit, a statement, an ultimatum). Bars with an open right end mark blockades still in place on 13 December 2026. On a phone the chart scrolls sideways.</div>
+      </div>
+
+      <p>The second chart shows intensity. I gave each episode a weight from 1 to 3 and summed the weights by country and year. An episode that spans several years counts in each of them.</p>
+
+      <div class="chart" id="heatBox">
+        <div class="ch"><span>// Chart 2 · Blockade intensity</span><em>country × year</em></div>
+        <div class="cb">
+          <div class="chips" id="heatChips"></div>
+          <div class="scroll"><svg id="heat" role="img" aria-label="Heat map of blockade intensity by country and year"></svg></div>
+        </div>
+        <div class="cap">The weighted index is my own assessment, not an official metric. The rules are below, so anyone can recalculate it their way.</div>
+      </div>
+
+      <div class="note">
+        <div class="lab">// Methodology</div>
+        <p><b>Weight 3:</b> blocking a decision worth more than €5 billion, blocking an accession step for more than 3 months, or a multi-year trade embargo. <b>Weight 2:</b> delaying or watering down a sanctions package, refusing military aid, a border blockade, a demand that halts negotiations. <b>Weight 1:</b> political gestures and threats without direct legal effect: trips to Moscow, ultimatums, conditions stated only in words.</p>
+        <p>I did not include ordinary debates where a country voiced reservations and then voted in favour, or blockades that concerned only other candidates. For some episodes the start date is known only to the month, and the tooltips say so.</p>
+      </div>
+    </section>
+
+    <section class="file" id="hungary">
+      <div class="fhead"><span class="no">FILE 02</span><span class="tag">2022–April 2026</span><span>Hungary · Orbán</span></div>
+      <h2>Orbán’s Hungary: seventeen months on one cluster and three and a half years on one fund</h2>
+      <p>Viktor Orbán’s Hungary accounts for more episodes than all the other countries combined. More important than the count is another fact: almost every big veto from Budapest concerned money or weapons, and almost every one ended with Budapest getting something.</p>
+
+      <h3>2022: transit, oil, the patriarch</h3>
+      <p>As early as 28 February 2022, the fifth day of the invasion, Foreign Minister Péter Szijjártó announced that lethal weapons for Ukraine would not cross Hungarian territory. The day before, Hungary had agreed to use the European Peace Facility to buy weapons for Ukraine. So it agreed to pay alongside everyone else but refused to let the shipments across its border.</p>
+      <p>In spring Budapest held up the sixth sanctions package with its oil embargo for a month. In the end the EU banned seaborne oil and made a temporary exemption for pipeline oil “until the Council decides otherwise”. That exemption let Hungary and Slovakia keep buying Russian oil through the Druzhba pipeline at least until January 2026. At the final stage the Hungarian delegation refused to sign off on the sanctions list until Patriarch Kirill was struck from it. He was.</p>
+      <p>In December 2022 Hungary blocked an €18 billion loan covering all of 2023. The other countries started looking for a 26-member workaround, but on 12 December everything was settled as one package: the Council approved Hungary’s €5.8 billion recovery plan, froze €6.3 billion of its cohesion funds instead of the €7.5 billion proposed by the Commission, and the same day Budapest lifted its veto on the loan for Ukraine. I see this episode as the template: money for a country at war became small change in Hungary’s rule-of-law dispute with Brussels.</p>
+
+      <h3>2023–2024: a fund frozen for 40 months</h3>
+      <p>In May 2023 Hungary blocked payouts from the European Peace Facility, the mechanism through which EU countries are partly reimbursed for weapons they give to Ukraine. This veto lasted longer than any other: €6.6 billion stayed frozen from spring 2023 to September 2026. That money did not reach us during the “shell hunger” of 2023–2024, nor when American aid collapsed in 2025.</p>
+      <p>The best-known episode came in December 2023. On 13 December, a day before the summit that was to decide on accession talks with Ukraine and the €50 billion Ukraine Facility, the European Commission let Hungary access roughly €10.2 billion of cohesion funds. The day before, Orbán’s political director had openly told Bloomberg that the veto on Ukraine funding could be lifted if Brussels unfroze the money. The Commission insisted it was a purely procedural decision based on Hungary’s judicial reform. The next day Orbán left the room during the vote on talks, and the decision was taken without him. But he did block the €50 billion. A separate extraordinary summit on 1 February 2024 was needed.</p>
+      <p>In July 2024, days after Hungary took over the rotating presidency of the EU Council, Orbán flew to Moscow to see Putin on a “peace mission” without any EU mandate. On camera, Putin presented him almost as an envoy of the Union. Three days later Russia struck the Okhmatdyt children’s hospital in Kyiv with a missile.</p>
+
+      <h3>2025: a cluster, the sanctions “dance” and refusing to sign conclusions</h3>
+      <p>The intergovernmental conference on Ukraine’s accession opened on 25 June 2024. But Hungary kept the first negotiating cluster shut for about 17 months, until June 2026. Meanwhile, every six months came what Brussels diplomats call the “sanctions dance”: before personal sanctions were renewed, Budapest brought a list of Russians to be removed. In March 2025, hours before the deadline, four people were struck off, among them oligarch Viatcheslav Kantor, Russian sports minister Mikhail Degtyarev and Alisher Usmanov’s sister. That year Hungary did not sign a single European Council conclusion on Ukraine.</p>
+
+      <h3>2026: Druzhba, €90 billion and the Oschadbank cash couriers</h3>
+      <p>In December 2025 EU leaders agreed on a €90 billion loan to Ukraine for 2026–2027. Hungary, Slovakia and Czechia agreed not to block it on condition that it would not affect their financial obligations, and that condition was written into the conclusions. On 27 January 2026 oil stopped flowing through Druzhba. Kyiv said a Russian strike had damaged a pumping station. On 18 February Hungary and Slovakia halted diesel exports to Ukraine. On 20 February, four days before the fourth anniversary of the invasion, Hungary refused to vote for the change to the multiannual budget without which the loan cannot work, and together with Slovakia it blocked the 20th sanctions package. The condition: first restore the transit of Russian oil. EU leaders accused Budapest of breaching the principle of sincere cooperation. The veto fell only on 22–23 April, after Orbán lost the election.</p>
+      <p>On 5 March 2026 a unit of Hungary’s counter-terrorism centre detained two armoured Oschadbank vehicles with seven employees carrying $40 million, €35 million and 9 kg of gold from Vienna. On 9 March Orbán’s government issued a special decree to legalise holding the valuables. The cash and gold were returned only in May. The Hungarian outlet Telex later reported that Orbán personally ordered the operation, although there were no professional grounds for it.</p>
+
+      <div class="facts">
+        <div><b>€6.6 bn</b><span>frozen in the Peace Facility from May 2023 to Sept 2026</span></div>
+        <div><b>≈17 mo.</b><span>of Hungary’s veto on the first cluster</span></div>
+        <div><b>€54 m</b><span>Hungary’s total government aid to Ukraine per Kiel</span></div>
+        <div><b>62 days</b><span>veto on the €90 billion loan in 2026</span></div>
+      </div>
+
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>15 sources</em></div>
+        <ul>
+          <li><a href="https://telex.hu/belfold/2022/02/28/a-kormany-nem-engedi-hogy-magyarorszagon-keresztul-szallitsak-ukrajnaba-az-unios-fegyvereket" target="_blank" rel="noopener">Telex, 28.02.2022 — government bars EU weapons from crossing Hungary</a><small>Szijjártó’s statement, in Hungarian</small></li>
+          <li><a href="https://finance.ec.europa.eu/news/russias-war-ukraine-eu-adopts-sixth-package-sanctions-against-russia-2022-06-03_en" target="_blank" rel="noopener">European Commission — sixth sanctions package, 03.06.2022</a><small>Official text on the temporary pipeline-oil exemption</small></li>
+          <li><a href="https://www.euronews.com/2022/06/02/patriarch-kirill-excluded-from-eu-sanctions-after-hungary-s-objection" target="_blank" rel="noopener">Euronews — Kirill excluded from sanctions after Hungary’s objection</a></li>
+          <li><a href="https://osw.waw.pl/en/publikacje/analyses/2022-12-13/hungary-closer-to-obtaining-recovery-funds-still-not-guaranteed" target="_blank" rel="noopener">OSW — package deal of 12.12.2022: recovery plan, €6.3 bn instead of €7.5 bn, veto on €18 bn lifted</a></li>
+          <li><a href="https://www.euronews.com/my-europe/2026/09/25/eu-countries-agree-to-release-long-stalled-66-billion-in-military-aid-for-ukraine" target="_blank" rel="noopener">Euronews, 25.09.2026 — €6.6 bn of the Peace Facility released</a></li>
+          <li><a href="https://ec.europa.eu/commission/presscorner/api/files/document/print/en/qanda_23_6466/QANDA_23_6466_EN.pdf" target="_blank" rel="noopener">European Commission, Q&amp;A 13.12.2023 — Hungary: rule of law and EU funding</a><small>Official explanation of the €10.2 bn decision</small></li>
+          <li><a href="https://kyivindependent.com/eu-unblocks-11-billion-for-hungary-ahead-of-summit/" target="_blank" rel="noopener">Kyiv Independent — funds unblocked a day before the summit; Orbán’s adviser to Bloomberg</a></li>
+          <li><a href="https://data.consilium.europa.eu/doc/document/ST-2-2024-INIT/en/pdf" target="_blank" rel="noopener">European Council, EUCO 2/24 — conclusions of the special summit of 01.02.2024</a></li>
+          <li><a href="https://www.pbs.org/newshour/world/hungarys-orban-visits-putin-in-moscow-drawing-backlash-from-some-european-leaders" target="_blank" rel="noopener">AP / PBS — Orbán visits Putin, 05.07.2024</a></li>
+          <li><a href="https://www.themoscowtimes.com/2024/07/10/orban-and-putin-scratch-each-others-backs-again-a85639/pdf" target="_blank" rel="noopener">The Moscow Times — the “peace mission” and the strike on a Kyiv children’s hospital three days later</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2025/12/19/8012583" target="_blank" rel="noopener">European Pravda — Hungary and Slovakia did not sign the Ukraine conclusions; in 2025 Hungary signed none</a></li>
+          <li><a href="https://index.minfin.com.ua/en/russian-invading/supporting-ukraine/2025-06-30/" target="_blank" rel="noopener">Minfin (Kiel Institute tables) — Hungary’s aid: €54.1 m</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2025/03/14/7502862" target="_blank" rel="noopener">European Pravda — who was delisted at Hungary’s demand, 14.03.2025</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2026/02/20/8022012" target="_blank" rel="noopener">European Pravda — how exactly Hungary blocked the €90 bn, 20.02.2026</a></li>
+          <li><a href="https://www.eurointegration.com.ua/eng/news/2026/03/10/7232872/" target="_blank" rel="noopener">European Pravda — Hungarian government decree on holding Oschadbank’s valuables</a><small>See also <a href="https://www.oschadbank.ua/en/news/inkasatoriv-osadbanku-nezakonno-utrimuut-pravoohoronni-organi-ugorsini" target="_blank" rel="noopener">Oschadbank’s statement</a> and <a href="https://ukranews.com/en/amp/news/1155667-orban-personally-ordered-seizure-of-cash-collectors-and-funds-of-oschadbank-despite-absence-of-any" target="_blank" rel="noopener">a summary of the Telex investigation</a></small></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="magyar">
+      <div class="fhead"><span class="no">FILE 03</span><span class="tag">April–December 2026</span><span>Hungary · Magyar</span></div>
+      <h2>Magyar’s Hungary: a softer tone, the same barrier</h2>
+      <p>On 12 April 2026 Péter Magyar’s Tisza party won a constitutional majority. Budapest lifted its veto on the €90 billion loan in April, and in June the new government also dropped its block on the Peace Facility. On 3 June Hungary stopped blocking the first cluster after receiving assurances on the rights of the Hungarian minority in Zakarpattia, and on 15 June the “Fundamentals” cluster finally opened. The external relations cluster followed on 14 July.</p>
+      <p>Then things followed a familiar path. On 23 June the Hungarian delegation blocked a procedural letter needed for the next clusters. By 8 September Budapest had stopped clusters 2 and 3 four times, even though Magyar and Zelensky had already reached an understanding on the minority in June. They were opened only on 13 October. On 20 October Hungary blocked a preparatory step for the last two clusters. Magyar makes no secret that he will not give Ukraine weapons and that, once negotiations end, he will hold a binding referendum on our accession.</p>
+      <p>In December 2026, according to the Kyiv Independent, Budapest is seeking guarantees that it will not pay for a new €45 billion loan to Ukraine and that its role in supporting Kyiv under the EU’s next long-term budget will be limited. My conclusion: the style has changed, but the logic of the veto as a bargaining tool remains. The difference from Orbán is that Magyar bargains for Hungarian interests rather than playing on the Kremlin’s team.</p>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>6 sources</em></div>
+        <ul>
+          <li><a href="https://pism.pl/publications/tisza-wins-constitutional-majority-in-hungarian-parliamentary-elections" target="_blank" rel="noopener">PISM — Tisza wins constitutional majority, 13.04.2026</a></li>
+          <li><a href="https://institute.kse.ua/wp-content/uploads/2026/06/eu_accession_tracker_q2_2026_eng_june_2026.pdf" target="_blank" rel="noopener">KSE Institute — Ukraine EU Accession Tracker, Q2 2026</a><small>Veto lifted on 3 June after minority assurances</small></li>
+          <li><a href="https://euronews.com/my-europe/2026/06/24/eu-scales-back-ukraines-accession-timetable-due-to-hungarian-resistance" target="_blank" rel="noopener">Euronews — EU scales back timetable due to Hungarian resistance, 24.06.2026</a></li>
+          <li><a href="https://www.kyivpost.com/post/85439" target="_blank" rel="noopener">Kyiv Post — four blocks of clusters 2 and 3 by 8 September</a></li>
+          <li><a href="https://www.kyivpost.com/post/87644" target="_blank" rel="noopener">Kyiv Post — clusters 2 and 3 opened on 13.10, new block on 20.10</a></li>
+          <li><a href="https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/" target="_blank" rel="noopener">Kyiv Independent, 11.12.2026 — who blocked clusters 4 and 5</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="slovakia">
+      <div class="fhead"><span class="no">FILE 04</span><span class="tag">2023–2026</span><span>Slovakia · Fico</span></div>
+      <h2>Slovakia: from the first country to send air defence to cutting electricity in mid-winter</h2>
+      <p>Slovakia before autumn 2023 deserves to be remembered with gratitude: the previous government was the first in the world to hand Ukraine air-defence systems and pushed allies on weapons deliveries together with Poland. According to the Kiel Institute, by July 2023 Bratislava had pledged around €680 million in government aid. Everything changed with Robert Fico. On 26 October 2023, the day after his government was appointed, he informed the European Commission that Slovakia was ending state military aid and rejected a ready €40.3 million package. Commercial arms sales continue.</p>
+      <p>After Ukraine stopped Russian gas transit on 1 January 2025, Fico threatened to cut humanitarian aid, benefits for Ukrainian refugees and emergency electricity supplies. Shortly before, he had visited Putin (22 December 2024), and on 9 May 2025 he attended the parade in Moscow. In summer 2025 Slovakia vetoed the 18th sanctions package six times and lifted the veto only on 18 July after receiving written guarantees from the Commission on the phase-out of Russian gas.</p>
+      <p>The most painful episode came in February 2026. While Russia was pounding our power grid, Fico gave Kyiv two days to restore Russian oil transit and on 23 February announced a halt to emergency electricity supplies. In February Slovakia accounted for about 18% of Ukraine’s electricity imports. Before that, Bratislava had joined Budapest in halting diesel sales and blocking the 20th sanctions package. In December 2026 Slovakia is among the six countries blocking the agriculture cluster.</p>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>8 sources</em></div>
+        <ul>
+          <li><a href="https://www.pressreader.com/usa/east-bay-times/20231027/281621015024729" target="_blank" rel="noopener">East Bay Times / NYT — Slovakia was first to send Ukraine air defence</a></li>
+          <li><a href="https://english.ahram.org.eg/News/511022.aspx" target="_blank" rel="noopener">Ahram / AFP — €680 m pledged by July 2023 (Kiel)</a></li>
+          <li><a href="https://www.rte.ie/news/2023/1026/1413220-slovakia-ukraine-military-aid" target="_blank" rel="noopener">RTÉ / AFP — Fico “informs” the EU of the halt to military aid, 26.10.2023</a></li>
+          <li><a href="https://kyivindependent.com/slovakia-rejects-ukraine-military-aid-package" target="_blank" rel="noopener">Kyiv Independent — government rejects €40.3 m package</a></li>
+          <li><a href="https://kyivindependent.com/slovakia-threatens-ukraine-with-aid-cuts-over-halted-russian-gas-transit-pm-fico-says" target="_blank" rel="noopener">Kyiv Independent — threats over gas transit, 09.01.2025</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2025/07/17/7522282" target="_blank" rel="noopener">European Pravda — Fico lifts veto on the 18th package after guarantees</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2026/02/21/8022080" target="_blank" rel="noopener">European Pravda — electricity ultimatum and the 18% import share</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2026/02/23/8022379/" target="_blank" rel="noopener">European Pravda — emergency supplies halted from 23.02.2026</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="czechia">
+      <div class="fhead"><span class="no">FILE 05</span><span class="tag">2025–2026</span><span>Czechia · Babiš</span></div>
+      <h2>Czechia: the initiative stayed, the money left</h2>
+      <p>Under Petr Fiala’s government Czechia ran Europe’s most successful shell project: in 2025 alone the ammunition initiative delivered about 1.8 million large-calibre rounds to Ukraine. Andrej Babiš campaigned on a promise to shut it down. After winning he did not shut it down, but on 6 January 2026 he announced that Czechia would only coordinate purchases and that no more state money would go into it. According to President Petr Pavel, quoted by the Financial Times, the number of donor countries fell from 18 to 9. In January Babiš also refused to hand over L-159 attack jets.</p>
+      <p>At the December 2025 summit Czechia, together with Hungary and Slovakia, opted out of funding the €90 billion loan, and in December 2026 it is blocking both the transport and agriculture clusters. Prague has not yet stated any public demands.</p>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>4 sources</em></div>
+        <ul>
+          <li><a href="https://www.expats.cz/czech-news/article/czech-government-to-keep-ammunition-initiative-but-without-state-funding" target="_blank" rel="noopener">Expats.cz / ČTK — initiative kept without state funding</a></li>
+          <li><a href="https://kyivindependent.com/hope-in-czechias-ukraine-course-but-far-right-voices-loom" target="_blank" rel="noopener">Kyiv Independent — 1.8 million rounds in 2025</a></li>
+          <li><a href="https://newsukraine.rbc.ua/news/czech-ammunition-initiative-for-ukraine-starts-1779805954.html" target="_blank" rel="noopener">RBC-Ukraine citing the FT — 9 donors instead of 18</a></li>
+          <li><a href="https://euromaidanpress.com/2026/05/12/babis-stops-paying-czech-shell-pipeline" target="_blank" rel="noopener">Euromaidan Press — no L-159s and the “we coordinate, we don’t pay” model</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="poland">
+      <div class="fhead"><span class="no">FILE 06</span><span class="tag">2023–2026</span><span>Poland</span></div>
+      <h2>Poland: the closest ally with the longest embargo</h2>
+      <p>Poland does not fit any simple scheme. Without Rzeszów and Polish roads, weapons deliveries to Ukraine would look very different. Yet Poland maintains the longest-running trade restriction against us. On 15 April 2023 Warsaw banned imports of Ukrainian farm produce. In May the EU turned the ban into a temporary measure for five neighbouring countries, and on 15 September the Commission declined to extend it. The very next day Poland, Hungary and Slovakia introduced their own open-ended bans. Ukraine filed complaints with the WTO. The embargo survived even the updated EU–Ukraine trade agreement that took effect on 29 October 2025 and was written precisely to make such bans unnecessary. The Commission threatens Poland, Hungary and Slovakia with infringement cases, but nothing has reached court yet.</p>
+      <p>From 6 November 2023 Polish hauliers blockaded border crossings, demanding that permits for Ukrainian trucks be restored. From December farmers began joining them, and in February 2024 protesters dumped Ukrainian grain out of rail wagons at a station. By 22 November 2023 the Federation of Employers of Ukraine estimated losses at more than €400 million. Exports through those crossings fell by 40%, and customs collected UAH 9.3 billion less than planned in November. Military cargo got stuck too, including tourniquets.</p>
+      <p>The third line is historical. Deputy prime minister and defence minister Władysław Kosiniak-Kamysz has been repeating since 2024 that Ukraine will not join the EU without resolving the Volhynia exhumations. President Karol Nawrocki, elected in 2025, said outright that he opposes our membership and named his reasons: Volhynia and competition in farming and transport. At the end of 2026 those words turned into action. Under pressure from Warsaw the Commission rewrote the negotiating positions on agriculture and transport, and in December Poland joined five other countries in blocking the agriculture cluster.</p>
+      <div class="note">
+        <div class="lab">// How Poland differs from Hungary</div>
+        <p>In my view, there is no pro-Russian logic in Poland’s blockades. Warsaw has not struck oligarchs off sanctions lists or demanded the restoration of Russian oil transit. It is protecting its farm sector and hauliers and using historical grievances as leverage. The consequences for Ukraine are no lighter, but the nature is different, and lumping the two together as “betrayal” is, I think, an analytical mistake.</p>
+      </div>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>8 sources</em></div>
+        <ul>
+          <li><a href="https://epthinktank.eu/2023/09/20/ukrainian-grain-understanding-the-import-bans/" target="_blank" rel="noopener">EPRS (European Parliament) — Ukrainian grain: understanding the import bans</a></li>
+          <li><a href="https://me.gov.ua/News/Print/71f17b94-6af4-4ecb-8fd7-5ab5dcc83d6c?lang=en-GB" target="_blank" rel="noopener">Ukraine’s Ministry of Economy — WTO complaints, 19.09.2023</a></li>
+          <li><a href="https://www.ukrinform.net/rubric-economy/4143755-poland-rules-out-lifting-ban-on-ukrainian-agricultural-imports.html" target="_blank" rel="noopener">Ukrinform — Poland keeps the embargo even after the new agreement</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2023/11/22/7429881" target="_blank" rel="noopener">Economichna Pravda — over €400 m in losses from the blockade</a></li>
+          <li><a href="https://kyivindependent.com/lawmaker-exports-through-ukraine-poland-border-down-by-40-over-blockade/" target="_blank" rel="noopener">Kyiv Independent — exports down 40%, customs down UAH 9.3 bn</a></li>
+          <li><a href="https://euromaidanpress.com/2023/12/03/ukraines-economy-lost-e400-mn-due-to-the-polish-border-blockade-some-military-cargo-also-blocked-including-1000s-of-tourniquets/?swcfpc=1" target="_blank" rel="noopener">Euromaidan Press — military cargo stuck at the border too</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2024/10/04/7478078/" target="_blank" rel="noopener">European Pravda — Kosiniak-Kamysz: no accession without Volhynia</a></li>
+          <li><a href="https://www.eurointegration.com.ua/eng/news/2026/11/25/7250748/" target="_blank" rel="noopener">European Pravda — Commission rewrites positions to meet Polish demands</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="others">
+      <div class="fhead"><span class="no">FILE 07</span><span class="tag">2023–2026</span><span>Austria · Belgium · Bulgaria · France · Greece · Italy · Croatia</span></div>
+      <h2>Other capitals: less noise, the same mechanisms</h2>
+      <p><b>Austria.</b> In December 2023 Vienna held up the 12th sanctions package until Ukraine’s National Agency on Corruption Prevention suspended Raiffeisen Bank International’s listing as an international sponsor of war. RBI was then the biggest Western bank in Russia. The agency suspended the status, and Austria lifted its reservation. In 2026, during the haggling over the 21st package, Vienna again secured protection for Raiffeisen.</p>
+      <p><b>Belgium.</b> In autumn 2025 Brussels stopped a €140 billion “reparations loan” backed by frozen Russian assets, most of which sit in the Belgian depository Euroclear. Prime Minister Bart De Wever set three conditions, including sharing the legal risks among all EU countries and similar steps by other states where Russian assets are frozen. In December the EU dropped the scheme and made a €90 billion loan funded by joint borrowing. So €50 billion of the original volume vanished, and the debt is now serviced by the EU budget rather than by frozen Russian money.</p>
+      <p><b>Bulgaria.</b> Rumen Radev, who in February 2022 publicly predicted that Russian troops would be in Kyiv within days, became prime minister in May 2026. Within weeks his government ended free military aid, left the “coalition of the willing” and blocked the 21st sanctions package until Patriarch Kirill and Lukoil founder Vagit Alekperov were removed from it. In July Radev said plainly that Bulgaria does not and will not provide Ukraine with weapons or financial assistance. In December Sofia is blocking both of the last clusters.</p>
+      <p><b>France, Greece, Italy, Croatia.</b> Paris demands agricultural safeguards and is blocking clusters 4 and 5. Athens lifted its veto on the 21st package only after securing an exemption for shipping Russian LNG. Rome joined Bulgaria on Kirill, apparently influenced by the Vatican’s position. Zagreb is blocking the transport cluster; its main enlargement grievances concern Montenegro. Overall, nearly a third of EU countries threatened to veto the 21st package, and each walked away with some concession.</p>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>9 sources</em></div>
+        <ul>
+          <li><a href="https://www.ukrinform.net/rubric-polytics/3801293-austria-backs-sanctions-against-russia-after-ukraine-removes-raiffeisen-bank-from-list-of-war-sponsors.html" target="_blank" rel="noopener">Ukrinform / Reuters — Austria backs the 12th package after the Raiffeisen decision</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2025/10/23/8004058" target="_blank" rel="noopener">European Pravda — De Wever’s three conditions</a></li>
+          <li><a href="https://www.euronews.com/2025/12/19/eu-to-issue-90-billion-in-joint-debt-for-ukraine-after-hitting-a-wall-on-reparations-loan" target="_blank" rel="noopener">Euronews — joint debt of €90 bn instead of the reparations loan</a></li>
+          <li><a href="https://data.consilium.europa.eu/doc/document/ST-26-2025-INIT/en/pdf" target="_blank" rel="noopener">European Council, EUCO 26/25 — text on Ukraine, 18.12.2025</a><small>Clause exempting Czechia, Hungary and Slovakia from obligations</small></li>
+          <li><a href="https://www.eurointegration.com.ua/eng/news/2026/07/24/7242214/" target="_blank" rel="noopener">European Pravda — who blocked the 21st package and what they got</a></li>
+          <li><a href="https://theins.ru/opinions/dimitar-bechev/295529" target="_blank" rel="noopener">The Insider — Radev and his 2022 forecast about Kyiv</a></li>
+          <li><a href="https://www.bta.bg/en/news/1164470-government-approves-bulgaria-s-position-on-eu-s-21st-sanctions-package-against-r" target="_blank" rel="noopener">BTA — Bulgarian government’s decision on the 21st package</a></li>
+          <li><a href="https://www.bta.bg/en/Ukraine/1169310-government-denies-ukraine-policy-split-as-parties-clash-over-kyiv-declaration" target="_blank" rel="noopener">BTA — Radev: no weapons, no financial aid, 17.07.2026</a></li>
+          <li><a href="https://www.euronews.com/2026/07/23/eu-agrees-new-sanctions-against-russia-as-greece-secures-lng-exemption" target="_blank" rel="noopener">Euronews — Greece secures an LNG exemption</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="price">
+      <div class="fhead"><span class="no">FILE 08</span><span class="tag">Register</span><span>What was blocked → what was gained</span></div>
+      <h2>Vetoes for cash: a register of concessions</h2>
+      <p>The key claim I wanted to test: blockades often end not when the arguments change, but when the blocking country gets compensated. Below are the episodes where both the veto and the concession are documented in sources. Officially, neither side admits that one was payment for the other. The Commission, for example, calls the €10.2 billion decision for Hungary “procedural”. I leave the reader to judge the timing.</p>
+
+      <div class="ledger">
+        <div class="row hd"><div>When</div><div>What was blocked</div><div>What was gained</div></div>
+        <div class="row"><div class="when">06.2022<b>Hungary</b></div><div>Sixth sanctions package, oil embargo</div><div class="got"><b>Exemption</b> for pipeline oil “until the Council decides otherwise”; Patriarch Kirill struck from the list</div></div>
+        <div class="row"><div class="when">12.2022<b>Hungary</b></div><div>€18 billion loan to Ukraine</div><div class="got"><b>€6.3 bn frozen</b> instead of €7.5 bn; Hungary’s €5.8 bn recovery plan approved</div></div>
+        <div class="row"><div class="when">12.2023<b>Hungary</b></div><div>Opening accession talks and the €50 bn Ukraine Facility</div><div class="got"><b>Access to €10.2 bn</b> of cohesion funds the day before the summit; Orbán let the talks through by leaving the room</div></div>
+        <div class="row"><div class="when">12.2023<b>Austria</b></div><div>12th sanctions package</div><div class="got"><b>Raiffeisen</b> removed from the list of international sponsors of war</div></div>
+        <div class="row"><div class="when">03.2025<b>Hungary</b></div><div>Renewal of personal sanctions</div><div class="got"><b>Four Russians</b> delisted, including Kantor and Degtyarev</div></div>
+        <div class="row"><div class="when">07.2025<b>Slovakia</b></div><div>18th sanctions package (six vetoes)</div><div class="got"><b>Written guarantees</b> from the Commission on the Russian gas phase-out</div></div>
+        <div class="row"><div class="when">12.2025<b>Hungary, Slovakia, Czechia</b></div><div>€90 billion loan</div><div class="got"><b>Zero obligations</b> under the loan, written into the conclusions</div></div>
+        <div class="row"><div class="when">06.2026<b>Hungary</b></div><div>First negotiating cluster</div><div class="got"><b>Assurances</b> on the rights of the Hungarian minority</div></div>
+        <div class="row"><div class="when">07.2026<b>Bulgaria, Italy, Greece, Austria</b></div><div>21st sanctions package</div><div class="got"><b>Kirill and Alekperov</b> off the list; exemption for Greek LNG carriers; protection for Raiffeisen</div></div>
+        <div class="row"><div class="when">12.2026<b>Hungary</b></div><div>Clusters 4 and 5</div><div class="got"><b>Demands</b> not to pay for the new €45 bn loan and to cap its contribution to the next EU budget (bargaining ongoing)</div></div>
+      </div>
+      <p>Of the ten episodes, nine ended with a concession and one is still being bargained over. I found no major veto that was lifted simply because the blocking country was persuaded by arguments: they were lifted either after a concession or after a change of government, as in April 2026. The explanation seems simple to me: when vetoes get paid for, they become a winning strategy, and every next capital sees that it works. In 2026 Bulgaria effectively copied Hungary’s 2022 move with the very same Patriarch Kirill.</p>
+    </section>
+
+    <section class="file" id="russia">
+      <div class="fhead"><span class="no">FILE 09</span><span class="tag">Analysis</span><span>Who won</span></div>
+      <h2>Who benefits</h2>
+      <p>In open sources I found no evidence that any of these governments coordinated their blockades with the Kremlin. So I will not claim that Orbán or Fico took direct orders from Moscow. But one can look at the outcome, and in most cases it worked for Russia.</p>
+      <ul class="blind">
+        <li><b>Time.</b> The Peace Facility was stuck for 40 months. The Ukraine Facility came seven weeks late, the €90 billion loan two months late. For an army fighting every day, each such month means fewer shells, drones or air-defence missiles.</li>
+        <li><b>Russia’s revenue.</b> The Druzhba exemption kept a market open for Russian pipeline oil in the heart of the EU for almost four years. Patriarch Kirill, one of the war’s chief propagandists, never ended up under EU sanctions: a veto saved him twice, in 2022 and 2026.</li>
+        <li><b>The narrative.</b> Moscow keeps repeating that “Europe is tired” and “the West is divided”. Orbán’s trip to the Kremlin during the Hungarian presidency, Fico at the 9 May parade and two countries refusing to sign summit conclusions gave it real pictures to match.</li>
+        <li><b>Shifting the blame.</b> The most cynical episode was February 2026. A Russian strike damaged Druzhba, and Budapest and Bratislava ended up punishing Kyiv: they blocked the loan, the sanctions, diesel and electricity. Russia struck, and Ukraine was made to pay.</li>
+      </ul>
+      <p>A word on the phrase “a knife in the back”. For episodes where a country knew Ukraine already depended on its decision and chose that very moment to raise the stakes, I consider the phrase accurate: the emergency-electricity ultimatum in February 2026, the veto on the €90 billion four days before the invasion anniversary, the detention of the cash couriers. For the Polish embargo or Belgium’s legal fears it is, in my view, too strong: those are cases of hard-nosed protection of one’s own interests, not of playing on the aggressor’s side.</p>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>3 sources</em></div>
+        <ul>
+          <li><a href="https://www.euronews.com/2026/02/23/eu-accuses-hungary-of-disloyalty-for-vetoing-90-billion-loan-to-ukraine" target="_blank" rel="noopener">Euronews — EU accuses Hungary of disloyalty, 23.02.2026</a></li>
+          <li><a href="https://kyivindependent.com/fico-lands-in-moscow-for-victory-day-parade-ignores-eu-warnings/" target="_blank" rel="noopener">Kyiv Independent — Fico at the Moscow parade, 09.05.2025</a></li>
+          <li><a href="https://www.euronews.com/2024/07/05/viktor-orbans-surprise-visit-to-moscow-sparks-dismay-and-anger-in-brussels" target="_blank" rel="noopener">Euronews — EU leaders react to Orbán’s Moscow trip</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="cost">
+      <div class="fhead"><span class="no">FILE 10</span><span class="tag">Numbers</span><span>The negative effect</span></div>
+      <h2>The bill for Ukraine</h2>
+      <p>It is impossible to count every loss in a single currency: a shell that was missing in July 2023 has no market price. So I use three separate dimensions and show each on the chart. <b>Money:</b> how many billions were blocked and for how long, in “billion-months” (amount × months of delay). <b>Accession:</b> how many months a country held up negotiating steps. <b>Sanctions:</b> how many weeks packages were delayed.</p>
+
+      <div class="chart" id="barBox">
+        <div class="ch"><span>// Chart 3 · The cost of delays by country</span><em>choose a dimension</em></div>
+        <div class="cb">
+          <div class="chips" id="barChips"></div>
+          <svg id="bars" role="img" aria-label="Cost of delays by country"></svg>
+        </div>
+        <div class="cap" id="barCap"></div>
+      </div>
+
+      <p>What these bars mean in real life:</p>
+      <ul class="blind">
+        <li><b>The budget hole of spring 2026.</b> According to KSE, by the end of March the government had used 95.5% of the reserve fund and pulled $5.1 billion of defence spending planned for the fourth quarter into the early months of the year. The €8 billion IMF programme also hinged on the EU loan. The first €3.2 billion arrived only on 25 June.</li>
+        <li><b>The Peace Facility.</b> €6.6 billion exceeds the entire first military tranche of the 2026 EU loan, €5.9 billion, which went to Ukrainian-made drones. That money was locked away from May 2023.</li>
+        <li><b>Farm exports.</b> The NBU estimated the loss of foreign-currency earnings from neighbours’ farm bans at about $600 million in 2023 alone. The border blockade cost more than €400 million in direct losses in its first two and a half weeks and more than a billion dollars by the end of December 2023.</li>
+        <li><b>Energy.</b> Slovakia announced the cut-off of emergency electricity just when the need for it was greatest: by Fico’s own account, Ukraine needed twice as much emergency power in January 2026 as in all of 2025.</li>
+        <li><b>Accession.</b> About 17 months of Hungary’s veto on the first cluster, another four months on clusters 2–3, and as of December 2026 six countries are blocking the agriculture cluster and five the transport one.</li>
+      </ul>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>5 sources</em></div>
+        <ul>
+          <li><a href="https://www.intellinews.com/ukraine-s-budget-comes-under-strain-as-defence-financing-pressures-build-kse-445622/" target="_blank" rel="noopener">bne IntelliNews / KSE — the reserve fund and front-loaded spending</a></li>
+          <li><a href="https://www.irishtimes.com/world/europe/2026/02/20/hungary-blocks-90-billion-eu-loan-to-ukraine-days-before-war-anniversary/" target="_blank" rel="noopener">Irish Times — IMF programme depends on the EU loan</a></li>
+          <li><a href="https://www.kmu.gov.ua/en/news/ukraina-otrymala-32-mlrd-ievro-vid-ies-pershyi-transh-u-mezhakh-ukraine-support-loan" target="_blank" rel="noopener">Ukraine’s Ministry of Finance — first €3.2 bn tranche, 25.06.2026</a></li>
+          <li><a href="https://www.pravda.com.ua/eng/news/2026/05/11/8034193/" target="_blank" rel="noopener">European Pravda — €5.9 bn first military tranche for drones</a></li>
+          <li><a href="https://newsukraine.rbc.ua/news/ukraine-estimates-losses-from-eu-grain-import-1694695847.html" target="_blank" rel="noopener">RBC-Ukraine — NBU estimate: minus $600 m</a><small>See also <a href="https://gmk.center/en/posts/a-month-and-a-half-blockade-of-ukraines-border-during-the-war/" target="_blank" rel="noopener">GMK Center on more than $1 bn in blockade losses</a></small></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="counter">
+      <div class="fhead"><span class="no">FILE 11</span><span class="tag">Scenario</span><span>The positive effect that never came</span></div>
+      <h2>Without the blockades</h2>
+      <p>Counterfactual scenarios are always assumptions, so I stick to what follows from the dates and sums already known and do not invent effects that cannot be justified.</p>
+
+      <div class="chart" id="cfBox">
+        <div class="ch"><span>// Chart 4 · Actual vs. clean timeline</span><em>when the decision took effect</em></div>
+        <div class="cb"><div class="scroll"><svg id="cf" role="img" aria-label="Actual dates compared with dates without vetoes"></svg></div></div>
+        <div class="cap">The grey dot shows when the decision could have taken effect without a veto (the date of the first attempt to adopt it). The red dot shows when it actually did. The line between them is the delay.</div>
+      </div>
+
+      <h3>What we would have had</h3>
+      <ul class="plus">
+        <li><b>€6.6 billion for weapons in 2023–2024,</b> when the army was rationing shells, not in 2026. Compared with the first military tranche of the EU loan, that is one more such tranche, two and a half years earlier.</li>
+        <li><b>Clusters open from early 2025.</b> Had the first cluster opened in January 2025 rather than June 2026, accession talks would today be a year to a year and a half further along. The EU ambassador to Ukraine calls 2030 a realistic accession date provided reforms speed up. Every month of veto pushes that date back.</li>
+        <li><b>A calm spring 2026</b> without draining the reserve fund, without front-loading defence spending and without risk to the IMF programme.</li>
+        <li><b>Fuller sanctions.</b> Without exemptions won by vetoes, Kirill, Alekperov and several oligarchs would be sanctioned, and Greek LNG carriers would not have a rule of their own.</li>
+        <li><b>An EU market for our grain within common quotas</b> instead of three national embargoes in force since 2023 that survived even the new trade agreement.</li>
+        <li><b>A bigger loan.</b> The €140 billion scheme backed by Russian assets would have provided €50 billion more than the €90 billion of joint debt, and Russia would ultimately have had to repay it.</li>
+      </ul>
+      <p>The most important item on this list, in my view, is not money but predictability. Ukraine’s finance and defence ministries and foreign investors need a schedule they can rely on. Every veto shows that any European decision on Ukraine can be postponed at the last minute over gas, oil, a bank or a patriarch. That risk is priced into every procurement plan and every investment. It is the biggest cost of all, even though it shows up on no chart.</p>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>1 source</em></div>
+        <ul>
+          <li><a href="https://www.eurointegration.com.ua/eng/news/2026/11/25/7250748/" target="_blank" rel="noopener">European Pravda — link to the EU ambassador’s interview on possible accession by 2030</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="fair">
+      <div class="fhead"><span class="no">FILE 12</span><span class="tag">Counter-arguments</span><span>What the blockers say</span></div>
+      <h2>The other side’s case</h2>
+      <p>Honest analysis requires hearing out those it criticises. Here are the strongest arguments I found.</p>
+      <div class="split">
+        <div>
+          <div class="lab">Poland, Slovakia, Hungary: farmers</div>
+          <p>Grain prices in border regions really did fall in 2022–2023 when the “solidarity lanes” overloaded local markets. The Polish government openly calls that period a trauma for its farm sector. Romania solved the problem differently, with licences and voluntary limits, showing that there is a path without an embargo.</p>
+        </div>
+        <div>
+          <div class="lab">Belgium: Euroclear</div>
+          <p>If Russia wins the assets back in court, the depository in Brussels will have to pay, and the risk falls on one country. Belgium has already transferred €3.6 billion in taxes on profits from frozen assets to support Ukraine. Its position was to share the risk, not to refuse.</p>
+        </div>
+        <div>
+          <div class="lab">Hungary: energy and the minority</div>
+          <p>Hungary is landlocked, and its refineries ran on Russian oil for decades. The rights of Hungarians in Zakarpattia are a long-standing and, for Budapest, sincere issue. But I cannot see how that justifies blocking the Peace Facility, delisting oligarchs or detaining cash couriers.</p>
+        </div>
+        <div>
+          <div class="lab">Everyone: reforms in Ukraine itself</div>
+          <p>The pace of talks also depends on us. KSE writes plainly that after the first cluster opened, speed will be set by the implementation of reforms. Foreign vetoes do not cancel our responsibility for courts, anti-corruption work and legal alignment.</p>
+        </div>
+      </div>
+      <p>One more inconvenient detail: Slovakia under its previous government and Czechia under Fiala were among the most active donors. Bulgaria supplied Soviet-calibre ammunition for years. So the issue is not “bad nations” but specific governments and a rule that gives them leverage.</p>
+      <div class="src">
+        <div class="sh"><span>// Where to check</span><em>5 sources</em></div>
+        <ul>
+          <li><a href="https://www.polskieradio.pl/395/7786/Artykul/3600292,poland-to-keep-embargo-on-ukrainian-grain-despite-new-eu-trade-deal-report" target="_blank" rel="noopener">Polskie Radio — government explains the embargo by the “trauma” of 2022–2023</a></li>
+          <li><a href="https://www.polskieradio.pl/395/7786/Artykul/3601379" target="_blank" rel="noopener">Polskie Radio — Commission ready for infringement proceedings; Romania’s licensing model</a></li>
+          <li><a href="https://www.intellinews.com/bulgaria-pm-signals-rethink-on-ukraine-aid-during-paris-visit-445252/" target="_blank" rel="noopener">bne IntelliNews — Bulgaria as a key supplier of Soviet-calibre ammunition</a></li>
+          <li><a href="https://www.kyivpost.com/amp/post/61672" target="_blank" rel="noopener">Kyiv Post — €3.6 bn in Euroclear profit taxes for Ukraine</a></li>
+          <li><a href="https://kse.ua/about-the-school/news/the-opening-of-the-first-negotiating-cluster-launches-a-new-stage-in-ukraines-eu-accession-process-but-the-pace-will-depend-on-the-reform-implementation-ukraine-eu-accession-tracke/" target="_blank" rel="noopener">KSE — pace of talks will depend on reforms</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="file" id="outro">
+      <div class="fhead"><span class="no">CONCLUSION</span><span class="tag">December 2026</span><span>Ukraine</span></div>
+      <h2>My conclusion</h2>
+      <p class="serif">The data confirm the main thesis, with corrections. Yes, vetoes on Ukraine decisions were systematically used as a commodity: over four and a half years I counted at least nine cases where the lifting of a blockade coincided with a concession to the blocker. Yes, the biggest blow came from Orbán’s Hungary, and in its case, as in Slovakia’s from February 2026, the outcome worked directly for Moscow.</p>
+      <p>But there are corrections. The blockades did not end with Orbán. In December 2026 six countries are holding the agriculture cluster, among them Poland and France, which nobody would call pro-Russian. The reason is no longer sympathy for the Kremlin but the fact that Ukraine as an EU member will be a big competitor for farmers and hauliers. That dispute cannot be waved away with diplomacy: it will have to be bargained through transition periods, just as Poland once bargained for its own.</p>
+      <p>For Ukraine there are two practical lessons. First, every schedule for receiving money and every accession step must be planned with a veto in mind, not on the assumption of goodwill. Second, as long as unanimity rules in the EU, our best defence is to settle things with each problem capital before the issue reaches the Council, because by then it is bargaining, not discussion.</p>
+      <div class="final">
+        <p>For almost five years Ukraine has paid in blood for Europe’s security, and some European governments have spent all that time sending invoices for every signature. It is easiest to call this betrayal. It is more accurate to call it a market in which Ukraine has no vote, and that is exactly why joining the EU means for us not only money but a seat at the table where that vote will appear.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="tip"></div>
+
+<footer><div class="in">
+  <div><b>vadim.li</b> — analysis, geopolitics, economics</div>
+  <div>Reprints and quotations by agreement with the author: <b>vadim.li@gmail.com</b></div>
+</div></footer>
+
+<script>
+/* ===================== DATA ===================== */
+var CN = {HU:'Hungary',SK:'Slovakia',CZ:'Czechia',PL:'Poland',BG:'Bulgaria',AT:'Austria',BE:'Belgium',FR:'France',GR:'Greece',IT:'Italy',HR:'Croatia'};
+var ORDER = ['HU','SK','CZ','PL','BG','AT','BE','FR','GR','IT','HR'];
+var TYPES = {
+  money:{n:'Money',c:'#e05c5c'}, military:{n:'Weapons',c:'#c8a96e'}, sanctions:{n:'Sanctions',c:'#9b8fe0'},
+  accession:{n:'Accession',c:'#5aa7c8'}, trade:{n:'Trade',c:'#5cb87a'}, political:{n:'Politics / pressure',c:'#8e95a0'}
+};
+var NOW = '2026-12-13';
+var EP = [
+ {c:'HU',t:'military',s:'2022-02-28',e:NOW,open:1,w:2,ti:'Ban on lethal weapons transit through Hungary',g:'—',src:[['Telex','https://telex.hu/belfold/2022/02/28/a-kormany-nem-engedi-hogy-magyarorszagon-keresztul-szallitsak-ukrajnaba-az-unios-fegyvereket']]},
+ {c:'HU',t:'sanctions',s:'2022-05-04',e:'2022-06-03',w:2,ti:'6th package: oil embargo held up for a month, demand to delist Kirill',g:'Pipeline-oil exemption; Kirill removed',src:[['European Commission','https://finance.ec.europa.eu/news/russias-war-ukraine-eu-adopts-sixth-package-sanctions-against-russia-2022-06-03_en'],['Euronews','https://www.euronews.com/2022/06/02/patriarch-kirill-excluded-from-eu-sanctions-after-hungary-s-objection']]},
+ {c:'HU',t:'money',s:'2022-12-06',e:'2022-12-12',w:3,amt:18,ti:'Veto on the €18 bn loan for 2023',g:'€6.3 bn frozen instead of €7.5 bn; €5.8 bn recovery plan',src:[['OSW','https://osw.waw.pl/en/publikacje/analyses/2022-12-13/hungary-closer-to-obtaining-recovery-funds-still-not-guaranteed'],['Euronews','https://www.euronews.com/2022/12/06/eu-ministers-delay-key-votes-on-tax-deal-and-ukraine-aid-over-hungary-impasse']]},
+ {c:'HU',t:'trade',s:'2023-04-17',e:NOW,open:1,w:3,approx:1,ti:'Embargo on Ukrainian farm produce (from April 2023, unilateral since 16.09.2023)',g:'—',src:[['EPRS','https://epthinktank.eu/2023/09/20/ukrainian-grain-understanding-the-import-bans/']]},
+ {c:'HU',t:'money',s:'2023-05-01',e:'2026-09-25',w:3,amt:6.6,approx:1,ti:'Veto on €6.6 bn from the European Peace Facility',g:'Released under the new government',src:[['Euronews','https://www.euronews.com/my-europe/2026/09/25/eu-countries-agree-to-release-long-stalled-66-billion-in-military-aid-for-ukraine']]},
+ {c:'HU',t:'money',s:'2023-12-14',e:'2024-02-01',w:3,amt:50,ti:'Veto on the Ukraine Facility (€50 bn)',g:'A day before the summit the Commission opened access to €10.2 bn',src:[['EUCO 2/24','https://data.consilium.europa.eu/doc/document/ST-2-2024-INIT/en/pdf'],['Kyiv Independent','https://kyivindependent.com/eu-unblocks-11-billion-for-hungary-ahead-of-summit/']]},
+ {c:'HU',t:'political',s:'2024-07-05',e:'2024-07-05',w:1,ti:'Orbán’s “peace mission” to Putin without an EU mandate',g:'—',src:[['AP / PBS','https://www.pbs.org/newshour/world/hungarys-orban-visits-putin-in-moscow-drawing-backlash-from-some-european-leaders']]},
+ {c:'HU',t:'accession',s:'2025-01-01',e:'2026-06-03',w:3,approx:1,ti:'Veto on opening the first cluster (≈17 months)',g:'Assurances on Hungarian minority rights',src:[['KSE Institute','https://institute.kse.ua/wp-content/uploads/2026/06/eu_accession_tracker_q2_2026_eng_june_2026.pdf']]},
+ {c:'HU',t:'sanctions',s:'2025-03-10',e:'2025-03-14',w:2,approx:1,ti:'Renewal of personal sanctions under veto threat',g:'Four Russians delisted',src:[['European Pravda','https://www.pravda.com.ua/eng/news/2025/03/14/7502862']]},
+ {c:'HU',t:'money',s:'2026-02-20',e:'2026-04-23',w:3,amt:90,ti:'Veto on the €90 bn loan and 20th package until Druzhba transit resumes',g:'Lifted after Orbán lost the election',src:[['European Pravda','https://www.pravda.com.ua/eng/news/2026/02/20/8022012'],['EU Council','https://www.eeas.europa.eu/delegations/ukraine/council-finalises-%E2%82%AC90-billion-support-loan-ukraine_en']]},
+ {c:'HU',t:'political',s:'2026-02-18',e:'2026-02-18',w:2,ti:'Diesel exports to Ukraine halted',g:'—',src:[['Interfax-Ukraine','https://interfax.com.ua/news/general/1146283.html']]},
+ {c:'HU',t:'political',s:'2026-03-05',e:'2026-05-06',w:2,ti:'Oschadbank cash couriers detained: $40 m, €35 m, 9 kg of gold',g:'—',src:[['Oschadbank','https://www.oschadbank.ua/en/news/inkasatoriv-osadbanku-nezakonno-utrimuut-pravoohoronni-organi-ugorsini'],['European Pravda','https://www.eurointegration.com.ua/eng/news/2026/03/10/7232872/']]},
+ {c:'HU',t:'accession',s:'2026-06-23',e:'2026-10-13',w:2,ti:'Magyar government: clusters 2 and 3 blocked',g:'—',src:[['European Pravda','https://www.pravda.com.ua/eng/news/2026/06/23/8040790/'],['Kyiv Post','https://www.kyivpost.com/post/87644']]},
+ {c:'HU',t:'accession',s:'2026-10-20',e:NOW,open:1,w:3,ti:'Clusters 4 and 5 blocked',g:'Demands guarantees on contributing to the new €45 bn loan',src:[['Kyiv Independent','https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/']]},
+
+ {c:'SK',t:'trade',s:'2023-04-17',e:NOW,open:1,w:3,approx:1,ti:'Embargo on Ukrainian farm produce',g:'—',src:[['EPRS','https://epthinktank.eu/2023/09/20/ukrainian-grain-understanding-the-import-bans/']]},
+ {c:'SK',t:'military',s:'2023-10-26',e:NOW,open:1,w:2,ti:'State military aid halted; €40.3 m package withdrawn',g:'—',src:[['RTÉ / AFP','https://www.rte.ie/news/2023/1026/1413220-slovakia-ukraine-military-aid'],['Kyiv Independent','https://kyivindependent.com/slovakia-rejects-ukraine-military-aid-package']]},
+ {c:'SK',t:'political',s:'2025-01-09',e:'2025-01-09',w:1,ti:'Threats to cut aid and electricity over gas transit',g:'—',src:[['Kyiv Independent','https://kyivindependent.com/slovakia-threatens-ukraine-with-aid-cuts-over-halted-russian-gas-transit-pm-fico-says']]},
+ {c:'SK',t:'political',s:'2025-05-09',e:'2025-05-09',w:1,ti:'Fico at the Moscow parade',g:'—',src:[['Kyiv Independent','https://kyivindependent.com/fico-lands-in-moscow-for-victory-day-parade-ignores-eu-warnings/']]},
+ {c:'SK',t:'sanctions',s:'2025-06-06',e:'2025-07-18',w:2,approx:1,ti:'18th sanctions package: six vetoes',g:'Written Commission guarantees on gas',src:[['European Pravda','https://www.pravda.com.ua/eng/news/2025/07/17/7522282']]},
+ {c:'SK',t:'money',s:'2025-12-18',e:'2025-12-18',w:1,ti:'Opt-out from the €90 bn loan scheme',g:'Zero financial obligations',src:[['EUCO 26/25','https://data.consilium.europa.eu/doc/document/ST-26-2025-INIT/en/pdf']]},
+ {c:'SK',t:'sanctions',s:'2026-02-20',e:'2026-04-23',w:2,ti:'20th sanctions package blocked together with Hungary',g:'—',src:[['Polskie Radio','https://www.polskieradio.pl/395/7785/Artykul/3651740,eu-rebukes-hungary-slovakia-after-vetoes-on-ukraine-loan-and-russia-sanctions']]},
+ {c:'SK',t:'political',s:'2026-02-23',e:'2026-02-23',w:3,ti:'Announced halt to emergency electricity (≈18% of imports), diesel halted',g:'—',src:[['European Pravda','https://www.pravda.com.ua/eng/news/2026/02/23/8022379/']]},
+ {c:'SK',t:'accession',s:'2026-12-11',e:NOW,open:1,approx:1,w:2,ti:'Agriculture cluster blocked',g:'—',src:[['Kyiv Independent','https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/']]},
+
+ {c:'CZ',t:'money',s:'2025-12-18',e:'2025-12-18',w:1,ti:'Opt-out from the €90 bn loan scheme',g:'Zero financial obligations',src:[['EUCO 26/25','https://data.consilium.europa.eu/doc/document/ST-26-2025-INIT/en/pdf']]},
+ {c:'CZ',t:'military',s:'2026-01-06',e:NOW,open:1,w:2,ti:'Ammunition initiative without Czech money; 9 donors instead of 18; no L-159s',g:'—',src:[['Expats.cz / ČTK','https://www.expats.cz/czech-news/article/czech-government-to-keep-ammunition-initiative-but-without-state-funding'],['RBC-Ukraine / FT','https://newsukraine.rbc.ua/news/czech-ammunition-initiative-for-ukraine-starts-1779805954.html']]},
+ {c:'CZ',t:'accession',s:'2026-12-11',e:NOW,open:1,approx:1,w:2,ti:'Clusters 4 and 5 blocked',g:'—',src:[['Kyiv Independent','https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/']]},
+
+ {c:'PL',t:'trade',s:'2023-04-15',e:NOW,open:1,w:3,ti:'Embargo on wheat, maize, rapeseed, sunflower (open-ended since 16.09.2023)',g:'—',src:[['Ukrinform','https://www.ukrinform.net/rubric-economy/4143755-poland-rules-out-lifting-ban-on-ukrainian-agricultural-imports.html'],['Ministry of Economy','https://me.gov.ua/News/Print/71f17b94-6af4-4ecb-8fd7-5ab5dcc83d6c?lang=en-GB']]},
+ {c:'PL',t:'trade',s:'2023-11-06',e:'2024-04-15',w:2,approx:1,ti:'Border blockade by hauliers, then farmers',g:'—',src:[['Economichna Pravda','https://www.pravda.com.ua/eng/news/2023/11/22/7429881'],['Kyiv Independent','https://kyivindependent.com/lawmaker-exports-through-ukraine-poland-border-down-by-40-over-blockade/']]},
+ {c:'PL',t:'political',s:'2024-07-01',e:NOW,open:1,w:1,approx:1,ti:'Volhynia as a condition for accession (Kosiniak-Kamysz, Nawrocki)',g:'—',src:[['European Pravda','https://www.pravda.com.ua/eng/news/2024/10/04/7478078/'],['Kyiv Post','https://www.kyivpost.com/post/54181']]},
+ {c:'PL',t:'accession',s:'2026-11-25',e:NOW,open:1,w:3,ti:'Demands on farm and transport positions; agriculture cluster blocked',g:'Commission has already partly rewritten the positions',src:[['European Pravda','https://www.eurointegration.com.ua/eng/news/2026/11/25/7250748/'],['Kyiv Independent','https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/']]},
+
+ {c:'BG',t:'sanctions',s:'2026-06-18',e:'2026-07-13',w:2,ti:'21st package: demand to remove Kirill and Alekperov',g:'Both names removed',src:[['BTA','https://www.bta.bg/en/news/1164470-government-approves-bulgaria-s-position-on-eu-s-21st-sanctions-package-against-r'],['European Pravda','https://www.eurointegration.com.ua/eng/news/2026/07/24/7242214/']]},
+ {c:'BG',t:'military',s:'2026-06-15',e:NOW,open:1,w:2,approx:1,ti:'End of free military aid, exit from the “coalition of the willing”',g:'—',src:[['ECFR','https://ecfr.eu/article/one-foot-out-understanding-bulgarias-geopolitical-shift-under-radev/'],['BTA','https://www.bta.bg/en/Ukraine/1169310-government-denies-ukraine-policy-split-as-parties-clash-over-kyiv-declaration']]},
+ {c:'BG',t:'accession',s:'2026-12-11',e:NOW,open:1,approx:1,w:2,ti:'Clusters 4 and 5 blocked',g:'—',src:[['Kyiv Independent','https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/']]},
+
+ {c:'AT',t:'sanctions',s:'2023-12-14',e:'2023-12-16',w:1,ti:'12th package held up over Raiffeisen',g:'Raiffeisen removed from the war-sponsors list',src:[['Ukrinform / Reuters','https://www.ukrinform.net/rubric-polytics/3801293-austria-backs-sanctions-against-russia-after-ukraine-removes-raiffeisen-bank-from-list-of-war-sponsors.html']]},
+ {c:'AT',t:'sanctions',s:'2026-07-01',e:'2026-07-23',w:1,approx:1,ti:'21st package: protection for Raiffeisen',g:'Secured',src:[['Novinite','https://www.novinite.com/view_news.php?id=239780']]},
+
+ {c:'BE',t:'money',s:'2025-10-23',e:'2025-12-19',w:3,lost:50,ti:'€140 bn reparations loan backed by Russian assets',g:'Replaced by €90 bn of joint debt',src:[['European Pravda','https://www.pravda.com.ua/eng/news/2025/10/23/8004058'],['Euronews','https://www.euronews.com/2025/12/19/eu-to-issue-90-billion-in-joint-debt-for-ukraine-after-hitting-a-wall-on-reparations-loan']]},
+
+ {c:'FR',t:'accession',s:'2026-11-25',e:NOW,open:1,w:2,ti:'Demand for farm safeguards; clusters 4 and 5 blocked',g:'—',src:[['European Pravda','https://www.eurointegration.com.ua/eng/news/2026/11/25/7250748/'],['Kyiv Independent','https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/']]},
+ {c:'GR',t:'sanctions',s:'2026-07-13',e:'2026-07-23',w:1,approx:1,ti:'21st package: veto until an exemption for shipping Russian LNG',g:'Exemption secured',src:[['Euronews','https://www.euronews.com/2026/07/23/eu-agrees-new-sanctions-against-russia-as-greece-secures-lng-exemption']]},
+ {c:'IT',t:'sanctions',s:'2026-07-01',e:'2026-07-13',w:1,approx:1,ti:'21st package: backed the demand on Kirill',g:'Kirill removed',src:[['European Pravda','https://www.eurointegration.com.ua/eng/news/2026/07/24/7242214/']]},
+ {c:'HR',t:'accession',s:'2026-12-11',e:NOW,open:1,approx:1,w:1,ti:'Transport cluster blocked',g:'—',src:[['Kyiv Independent','https://kyivindependent.com/eu-membership-path-for-ukraine-moldova-montenegro-delayed-by-flurry-of-bilateral-complaints/']]}
+];
+
+/* ===================== UTILS ===================== */
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function d(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function months(a,b){return Math.max(0,(d(b)-d(a))/(864e5*30.44));}
+function fmt(s){var p=s.split('-');return p[2]+'.'+p[1]+'.'+p[0];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function clear(svg){while(svg.firstChild)svg.removeChild(svg.firstChild);}
+function cssVar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+
+/* tooltip */
+var tip=document.getElementById('tip'), pinned=false;
+function showTip(ev,e,pin){
+  var html='<span class="tx" onclick="hideTip(true)">✕</span><div class="tt">'+esc(CN[e.c])+' · '+esc(TYPES[e.t].n)+'</div>'+
+    '<div>'+esc(e.ti)+'</div>'+
+    '<div class="tg">'+(e.s===e.e?fmt(e.s):fmt(e.s)+' → '+(e.open?'ongoing':fmt(e.e)))+(e.approx?' · approximate dates':'')+'</div>'+
+    (e.g&&e.g!=='—'?'<div class="tg">Gained: <b>'+esc(e.g)+'</b></div>':'')+
+    '<div class="ts">'+e.src.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+esc(s[0])+' ↗</a>';}).join('')+'</div>';
+  tip.innerHTML=html; tip.style.display='block'; pinned=!!pin;
+  var r=tip.parentElement.getBoundingClientRect ? document.body.getBoundingClientRect() : {left:0,top:0};
+  var x=ev.pageX+14, y=ev.pageY+14, w=tip.offsetWidth, vw=document.documentElement.clientWidth;
+  if(x+w>vw-8)x=Math.max(8,vw-w-8);
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+function hideTip(force){ if(force||!pinned){tip.style.display='none';pinned=false;} }
+window.hideTip=hideTip;
+document.addEventListener('click',function(ev){ if(pinned && !tip.contains(ev.target) && !(ev.target.getAttribute && ev.target.getAttribute('data-ep'))) hideTip(true); });
+
+/* ===================== CHART 1: TIMELINE ===================== */
+var activeTypes={}; Object.keys(TYPES).forEach(function(k){activeTypes[k]=true;});
+(function chips(){
+  var box=document.getElementById('typeChips');
+  Object.keys(TYPES).forEach(function(k){
+    var b=document.createElement('button'); b.className='chip on'; b.innerHTML='<i style="background:'+TYPES[k].c+'"></i>'+TYPES[k].n;
+    b.onclick=function(){activeTypes[k]=!activeTypes[k]; b.className='chip '+(activeTypes[k]?'on':'off'); drawGantt();};
+    box.appendChild(b);
+  });
+})();
+function drawGantt(){
+  var svg=document.getElementById('gantt'), svgL=document.getElementById('ganttL'); clear(svg); clear(svgL);
+  var W=Math.max(640, svg.parentElement.clientWidth), L=6, R=12, T=26, laneH=13, gap=10;
+  var t0=d('2022-01-01'), t1=d('2027-01-01'), X=function(s){return L+(d(s)-t0)/(t1-t0)*(W-L-R);};
+  var y=T, rows=[];
+  ORDER.forEach(function(c){
+    var eps=EP.filter(function(e){return e.c===c && activeTypes[e.t];}).sort(function(a,b){return d(a.s)-d(b.s);});
+    var lanes=[]; eps.forEach(function(e){
+      var x0=X(e.s), x1=Math.max(X(e.e), x0+8);
+      for(var i=0;i<lanes.length;i++){ if(lanes[i]<x0-3){lanes[i]=x1; e._l=i; return;} }
+      lanes.push(x1); e._l=lanes.length-1;
+    });
+    var n=Math.max(1,lanes.length); rows.push({c:c,y:y,h:n*laneH+8,eps:eps}); y+=n*laneH+8+gap;
+  });
+  var H=y+6; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svgL.setAttribute('width',92); svgL.setAttribute('height',H); svgL.setAttribute('viewBox','0 0 92 '+H);
+  // years
+  for(var yr=2022;yr<=2027;yr++){ var xx=X(yr+'-01-01');
+    el('line',{x1:xx,x2:xx,y1:T-8,y2:H-4,stroke:'#2a2f38','stroke-dasharray':yr===2027?'0':'2 4'},svg);
+    if(yr<2027){ var tx=el('text',{x:xx+4,y:T-12,fill:'#a3a9b4','font-size':11},svg); tx.textContent=yr; }
+  }
+  var nx=X(NOW); el('line',{x1:nx,x2:nx,y1:T-8,y2:H-4,stroke:'#c8a96e','stroke-width':1},svg);
+  var nt=el('text',{x:nx-4,y:T-12,fill:'#c8a96e','font-size':10,'text-anchor':'end'},svg); nt.textContent='today';
+  rows.forEach(function(r,i){
+    if(i%2===0){ el('rect',{x:0,y:r.y-4,width:W,height:r.h,fill:'rgba(255,255,255,.018)'},svg); el('rect',{x:0,y:r.y-4,width:92,height:r.h,fill:'rgba(255,255,255,.018)'},svgL); }
+    var lb=el('text',{x:4,y:r.y+11,fill:'#dfe3ea','font-size':11.5},svgL); lb.textContent=CN[r.c];
+    var cnt=el('text',{x:4,y:r.y+24,fill:'#a3a9b4','font-size':10},svgL); cnt.textContent=r.eps.length+' ep.';
+    r.eps.forEach(function(e){
+      var x0=X(e.s), x1=X(e.e), yy=r.y+e._l*laneH, col=TYPES[e.t].c, node;
+      if(e.s===e.e){ var cx=x0, cy=yy+5;
+        node=el('path',{d:'M'+cx+' '+(cy-6)+' L'+(cx+6)+' '+cy+' L'+cx+' '+(cy+6)+' L'+(cx-6)+' '+cy+'Z',fill:col},svg);
+      } else {
+        node=el('rect',{x:x0,y:yy,width:Math.max(6,x1-x0),height:10,fill:col,opacity:e.open?.75:.95,rx:1},svg);
+        if(e.open) el('path',{d:'M'+(x1)+' '+yy+' l6 5 l-6 5Z',fill:col,opacity:.75},svg);
+      }
+      node.setAttribute('data-ep',1); node.style.cursor='pointer';
+      node.addEventListener('mousemove',function(ev){ if(!pinned) showTip(ev,e,false); });
+      node.addEventListener('mouseleave',function(){ hideTip(false); });
+      node.addEventListener('click',function(ev){ ev.stopPropagation(); showTip(ev,e,true); });
+    });
+  });
+}
+
+/* ===================== CHART 2: HEATMAP ===================== */
+var heatMode='w';
+(function(){
+  var box=document.getElementById('heatChips');
+  [['w','Weighted index'],['n','Number of episodes']].forEach(function(m){
+    var b=document.createElement('button'); b.className='chip'+(m[0]===heatMode?' on':''); b.textContent=m[1];
+    b.onclick=function(){heatMode=m[0]; [].forEach.call(box.children,function(x){x.className='chip';}); b.className='chip on'; drawHeat();};
+    box.appendChild(b);
+  });
+})();
+function drawHeat(){
+  var svg=document.getElementById('heat'); clear(svg);
+  var yrs=[2022,2023,2024,2025,2026], W=Math.max(520, svg.parentElement.clientWidth), L=96, T=24, cw=(W-L-8)/yrs.length, ch=26;
+  var M={}, max=0;
+  ORDER.forEach(function(c){ M[c]={}; yrs.forEach(function(y){
+    var v=0; EP.forEach(function(e){ if(e.c!==c) return; var ys=+e.s.slice(0,4), ye=+e.e.slice(0,4); if(y>=ys&&y<=ye) v+= heatMode==='w'?e.w:1; });
+    M[c][y]=v; if(v>max)max=v; }); });
+  var H=T+ORDER.length*ch+6; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  yrs.forEach(function(y,i){ var t=el('text',{x:L+i*cw+cw/2,y:T-8,fill:'#a3a9b4','font-size':11,'text-anchor':'middle'},svg); t.textContent=y; });
+  ORDER.forEach(function(c,j){
+    var lb=el('text',{x:8,y:T+j*ch+17,fill:'#dfe3ea','font-size':11.5},svg); lb.textContent=CN[c];
+    yrs.forEach(function(y,i){
+      var v=M[c][y], a=v?0.12+0.88*(v/max):0;
+      el('rect',{x:L+i*cw+1,y:T+j*ch+1,width:cw-2,height:ch-2,fill:v?'rgba(224,92,92,'+a.toFixed(3)+')':'#13161b'},svg);
+      if(v){ var t=el('text',{x:L+i*cw+cw/2,y:T+j*ch+17,fill:a>.55?'#fff':'#dfe3ea','font-size':11.5,'text-anchor':'middle'},svg); t.textContent=v; }
+    });
+  });
+}
+
+/* ===================== CHART 3: COST ===================== */
+var BM={
+  bm:{n:'€ bn × months',cap:'“Billion-months”: the amount of the blocked decision multiplied by the months of delay. Counted: the veto on €18 bn (2022), the Ukraine Facility (2023–2024), the Peace Facility (2023–2026), the €90 bn loan (2026). This measures leverage, not direct losses: the EU eventually paid out part of the money. Only Hungary appears here: it alone blocked big money decisions, while other countries pressed via sanctions, trade and accession — switch the dimension.',
+      f:function(e){return e.amt?e.amt*months(e.s,e.e):0;}, u:''},
+  amt:{n:'€ bn under veto',cap:'Total value of decisions a country blocked, regardless of duration. For Belgium the figure is the €50 bn by which the loan shrank after the reparations scheme was dropped (140 → 90).',
+      f:function(e){return (e.amt||0)+(e.lost||0);}, u:' bn'},
+  acc:{n:'Months of blocked accession',cap:'Total duration of blocks on accession negotiation steps (clusters, procedural letters). Ongoing blocks are counted to 13.12.2026.',
+      f:function(e){return e.t==='accession'?months(e.s,e.e):0;}, u:' mo.'},
+  san:{n:'Weeks of delayed sanctions',cap:'Total duration of delays to sanctions packages and renewals caused by the country, in weeks.',
+      f:function(e){return e.t==='sanctions'?months(e.s,e.e)*4.345:0;}, u:' wk.'}
+};
+var barMode='bm';
+(function(){
+  var box=document.getElementById('barChips');
+  Object.keys(BM).forEach(function(k){
+    var b=document.createElement('button'); b.className='chip'+(k===barMode?' on':''); b.textContent=BM[k].n;
+    b.onclick=function(){barMode=k; [].forEach.call(box.children,function(x){x.className='chip';}); b.className='chip on'; drawBars();};
+    box.appendChild(b);
+  });
+})();
+function drawBars(){
+  var svg=document.getElementById('bars'); clear(svg);
+  var m=BM[barMode], data=ORDER.map(function(c){ var v=0; EP.forEach(function(e){ if(e.c===c) v+=m.f(e); }); return {c:c,v:v}; })
+    .filter(function(x){return x.v>0.05;}).sort(function(a,b){return b.v-a.v;});
+  var W=svg.parentElement.clientWidth-28, L=92, R=70, rh=26, T=6, max=Math.max.apply(null,data.map(function(x){return x.v;}));
+  var H=T+data.length*rh+6; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  data.forEach(function(x,i){
+    var y=T+i*rh, w=(W-L-R)*x.v/max;
+    var lb=el('text',{x:0,y:y+15,fill:'#dfe3ea','font-size':11.5},svg); lb.textContent=CN[x.c];
+    el('rect',{x:L,y:y+4,width:W-L-R,height:14,fill:'#13161b'},svg);
+    el('rect',{x:L,y:y+4,width:Math.max(2,w),height:14,fill:x.c==='HU'?'#e05c5c':'#c8a96e'},svg);
+    var vt=el('text',{x:L+w+6,y:y+15,fill:'#dfe3ea','font-size':11.5},svg);
+    vt.textContent=(x.v>=10?Math.round(x.v):x.v.toFixed(1)).toString()+m.u;
+  });
+  document.getElementById('barCap').textContent=m.cap;
+}
+
+/* ===================== CHART 4: COUNTERFACTUAL ===================== */
+var CF=[
+ {n:'€18 bn loan (2023)',a:'2022-12-06',b:'2022-12-12'},
+ {n:'Ukraine Facility €50 bn',a:'2023-12-14',b:'2024-02-01'},
+ {n:'Peace Facility €6.6 bn',a:'2023-05-01',b:'2026-09-25'},
+ {n:'First cluster',a:'2025-01-01',b:'2026-06-15'},
+ {n:'Clusters 2–3',a:'2026-06-23',b:'2026-10-13'},
+ {n:'18th sanctions package',a:'2025-06-06',b:'2025-07-18'},
+ {n:'€90 bn loan',a:'2026-02-20',b:'2026-04-23'},
+ {n:'21st sanctions package',a:'2026-06-09',b:'2026-07-23'},
+ {n:'Clusters 4–5',a:'2026-12-11',b:NOW,open:1}
+];
+function drawCF(){
+  var svg=document.getElementById('cf'); clear(svg);
+  var W=Math.max(620, svg.parentElement.clientWidth), L=170, R=60, T=24, rh=26;
+  var t0=d('2022-10-01'), t1=d('2027-01-01'), X=function(s){return L+(d(s)-t0)/(t1-t0)*(W-L-R);};
+  var H=T+CF.length*rh+8; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  for(var yr=2023;yr<=2027;yr++){ var xx=X(yr+'-01-01'); el('line',{x1:xx,x2:xx,y1:T-6,y2:H-4,stroke:'#2a2f38','stroke-dasharray':'2 4'},svg);
+    if(yr<2027){var t=el('text',{x:xx+4,y:T-10,fill:'#a3a9b4','font-size':11},svg); t.textContent=yr;} }
+  CF.forEach(function(r,i){
+    var y=T+i*rh+12, xa=X(r.a), xb=X(r.b);
+    var lb=el('text',{x:0,y:y+4,fill:'#dfe3ea','font-size':11.5},svg); lb.textContent=r.n;
+    el('line',{x1:xa,x2:xb,y1:y,y2:y,stroke:'#e05c5c','stroke-width':2,'stroke-dasharray':r.open?'4 3':'0'},svg);
+    el('circle',{cx:xa,cy:y,r:5,fill:'#8e95a0'},svg);
+    el('circle',{cx:xb,cy:y,r:5,fill:r.open?'none':'#e05c5c',stroke:'#e05c5c','stroke-width':1.5},svg);
+    var mo=months(r.a,r.b), lab=mo<1?Math.round(mo*30.44)+' days':(mo<10?mo.toFixed(1):Math.round(mo))+' mo.';
+    var vt=el('text',{x:xb+9,y:y+4,fill:'#a3a9b4','font-size':11},svg); vt.textContent=r.open?'ongoing':lab;
+  });
+}
+
+function drawAll(){drawGantt();drawHeat();drawBars();drawCF(); var gs=document.getElementById('gscroll'); gs.scrollLeft=gs.scrollWidth;}
+drawAll();
+var rt; window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(drawAll,150);});
+
+/* progress & toc */
+(function(){
+  var bar=document.getElementById('progress');
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    var cur=0; secs.forEach(function(s,i){ if(s && s.getBoundingClientRect().top<140) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on',i===cur); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+<script src="../../assets/articles.js?v=fdec8db6"></script>
+<script src="../../assets/site-nav.js?v=1e1226d2"></script>
+</body>
+</html>

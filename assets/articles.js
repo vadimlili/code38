@@ -32,6 +32,20 @@ window.TOPICS = [
 
 window.ARTICLES = [
   {
+    id: "eu-vetoes",
+    translation: "eu-vetoes-en",
+    title: "Вето як товар: хто, як і за яку ціну гальмував Україну в ЄС у 2022–2026 роках",
+    file: "articles/geopolitics/eu-vetoes.html",
+    topic: "geopolitics",
+    tags: ["ЄС", "вето", "Угорщина", "Польща", "вступ до ЄС", "санкції"],
+    date: "2026-12-13",
+    lang: "uk",
+    read: 22,
+    excerpt: "40 епізодів блокувань від 11 країн: заморожені мільярди на зброю, ембарго на зерно, вето за поступки. Хто що отримав і скільки це коштувало Україні.",
+    featured: true
+  },
+
+  {
     id: "grain-blockade",
     title: "Врожай є, Одеси немає: чому вагони не замінять порт",
     file: "articles/economy/grain-blockade.html",
@@ -145,6 +159,19 @@ window.ARTICLES = [
   },
 
   // ── English translations ──
+  {
+    id: "eu-vetoes-en",
+    translation: "eu-vetoes",
+    title: "The veto as a commodity: who stalled Ukraine in the EU in 2022–2026, how, and at what price",
+    file: "articles/geopolitics/eu-vetoes-en.html",
+    topic: "geopolitics",
+    tags: ["EU", "veto", "Hungary", "Poland", "EU accession", "sanctions"],
+    date: "2026-12-13",
+    lang: "en",
+    read: 22,
+    excerpt: "40 blockades by 11 countries: frozen billions for weapons, grain embargoes, vetoes traded for concessions. Who got what, and what it cost Ukraine.",
+    featured: true
+  },
   {
     id: "grain-blockade-en",
     translation: "grain-blockade",
