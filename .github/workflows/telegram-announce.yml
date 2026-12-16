@@ -1,0 +1,55 @@
+name: Анонси в Telegram
+
+on:
+  push:
+    branches: [main]
+    paths: ["assets/articles.js"]
+  workflow_dispatch:
+    inputs:
+      only_id:
+        description: "id статті, щоб опублікувати її повторно (порожньо — усі нові)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Лише показати, що буде опубліковано (без надсилання)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: telegram-announce
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Опублікувати нові статті
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID_EN: ${{ secrets.TELEGRAM_CHAT_ID_EN }}
+          ONLY_ID: ${{ github.event.inputs.only_id }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+        run: node tools/announce.mjs
+
+      - name: Зберегти список анонсованих
+        if: always() && github.event.inputs.dry_run != 'true'
+        run: |
+          if ! git diff --quiet assets/announced.json; then
+            git config user.name "code38-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/announced.json
+            git commit -m "Анонс у Telegram [skip ci]"
+            git pull --rebase -q
+            git push
+          fi

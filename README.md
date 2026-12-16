@@ -66,3 +66,17 @@ articles/
 4. **Settings → Pages → Custom domain** → впиши домен → Save. Коли DNS оновиться (від кількох хвилин до доби), постав галочку **Enforce HTTPS**.
 
 Порада: увімкни **Settings → Pages → Verify domain** (через TXT-запис), щоб ніхто інший не зміг прив'язати твій домен до свого репозиторію.
+
+## Анонси в Telegram
+
+Після кожного `git push`, що змінює `assets/articles.js`, GitHub Actions
+(`.github/workflows/telegram-announce.yml`) публікує в канал усі статті,
+яких ще немає в `assets/announced.json`: превʼю-картинку, заголовок, опис,
+хештеги і кнопку «Читати статтю». Бот чекає, поки сторінка з'явиться на сайті.
+
+Налаштування (один раз): Settings → Secrets and variables → Actions →
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (напр. `@code38ua`),
+необовʼязково `TELEGRAM_CHAT_ID_EN` для англійського каналу.
+
+Вручну: Actions → «Анонси в Telegram» → Run workflow (можна вказати id статті
+для повторної публікації або увімкнути пробний запуск).
