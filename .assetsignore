@@ -1,0 +1,14 @@
+# Що НЕ викладається на сайт (синтаксис як у .gitignore)
+.git
+.github
+.wrangler
+node_modules
+tools
+worker
+wrangler.jsonc
+README.md
+CNAME
+CNAME.example
+.nojekyll
+.assetsignore
+.gitignore
