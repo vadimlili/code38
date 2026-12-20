@@ -34,7 +34,7 @@ window.ARTICLES = [
   {
     id: "city-budgets-1",
     translation: "city-budgets-1-en",
-    title: "Багатий, але не росте: звідки обласні центри беруть гроші",
+    title: "«Багатий», але не росте: звідки обласні центри беруть гроші",
     file: "articles/economy/city-budgets-1.html",
     topic: "economy",
     tags: ["місцеві бюджети", "обласні центри", "ПДФО", "бюджет Києва", "децентралізація"],
