@@ -1,0 +1,17 @@
+// Cloudflare Workers: сайт CODE38 як статичні файли + невеликий скрипт маршрутизації.
+// Документація: https://developers.cloudflare.com/workers/static-assets/
+{
+  "name": "code38",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    // Адреси лишаються такими, як на GitHub Pages: /about.html відкривається
+    // без редиректу. Усе, чого немає серед файлів ("/", "/en/", "/about"),
+    // обробляє worker/index.js.
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,6 +1,6 @@
 # vadim.li — сайт статей
 
-Статичний сайт для GitHub Pages: без збирання, без фреймворків, без бази даних.
+Статичний сайт на Cloudflare Workers: без збирання, без фреймворків, без бази даних.
 
 ```
 index.html              головна: рубрики, пошук, картки статей
@@ -44,28 +44,30 @@ articles/
 
 ## Публікація
 
-Сайт живе в репозиторії `vadimlili/code38`. Після кожного коміту в `main` GitHub Pages оновлює його за хвилину:
-`https://vadimlili.github.io/code38/`
+Сайт живе в репозиторії `vadimlili/code38` і працює на Cloudflare Workers
+(статичні файли + маленький скрипт `worker/index.js`). Після кожного коміту в `main`
+Cloudflare Workers Builds сам викладає сайт за хвилину-дві. Pull request отримує
+окрему адресу для попереднього перегляду.
 
-Перший раз: **Settings → Pages** → Source: *Deploy from a branch* → Branch: `main` / `(root)` → Save.
+Файли:
 
-## Підключення свого домену
+```
+wrangler.jsonc     налаштування Worker: що викладати і як обробляти адреси
+.assetsignore      що НЕ потрапляє на сайт (tools/, README, .github …)
+worker/index.js    "/" і "/en/" → index.html, "/about" → about.html, інше → 404.html
+```
 
-1. Купи домен у будь-якого реєстратора (Cloudflare, Namecheap, Porkbun тощо).
-2. У DNS-налаштуваннях домену створи записи:
+Адреси ті самі, що були на GitHub Pages: `/about.html`, `/articles/…/x.html`
+відкриваються без редиректів.
 
-   | Тип   | Ім'я  | Значення               |
-   |-------|-------|------------------------|
-   | A     | @     | 185.199.108.153        |
-   | A     | @     | 185.199.109.153        |
-   | A     | @     | 185.199.110.153        |
-   | A     | @     | 185.199.111.153        |
-   | CNAME | www   | vadimlili.github.io    |
+Перевірити локально: `npx wrangler dev` → http://localhost:8787
 
-3. Перейменуй `CNAME.example` → `CNAME`, усередині — тільки твій домен (наприклад `vadim.li`). Залий у репозиторій.
-4. **Settings → Pages → Custom domain** → впиши домен → Save. Коли DNS оновиться (від кількох хвилин до доби), постав галочку **Enforce HTTPS**.
+## Домен
 
-Порада: увімкни **Settings → Pages → Verify domain** (через TXT-запис), щоб ніхто інший не зміг прив'язати твій домен до свого репозиторію.
+DNS домену `code38.com.ua` обслуговує Cloudflare. Домен прив'язаний до Worker
+у **Workers & Pages → code38 → Settings → Domains & Routes** (`code38.com.ua`
+і `www.code38.com.ua`). Записи DNS і сертифікат Cloudflare створює сам.
+`www` → `code38.com.ua` перенаправляє правило в **Rules → Redirect Rules**.
 
 ## Анонси в Telegram
 
