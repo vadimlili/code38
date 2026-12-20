@@ -33,6 +33,7 @@ window.TOPICS = [
 window.ARTICLES = [
   {
     id: "city-budgets-1",
+    translation: "city-budgets-1-en",
     title: "Багатий, але не росте: звідки обласні центри беруть гроші",
     file: "articles/economy/city-budgets-1.html",
     topic: "economy",
@@ -171,6 +172,18 @@ window.ARTICLES = [
   },
 
   // ── English translations ──
+  {
+    id: "city-budgets-1-en",
+    translation: "city-budgets-1",
+    title: "Rich but not growing: where Ukraine’s regional capitals get their money",
+    file: "articles/economy/city-budgets-1-en.html",
+    topic: "economy",
+    tags: ["local budgets", "regional capitals", "personal income tax", "Kyiv budget", "decentralization"],
+    date: "2026-12-20",
+    lang: "en",
+    read: 14,
+    excerpt: "Budgets of 23 regional capitals in 2021 prices: Kyiv −1%, Lviv +18%, Kharkiv −33%, Kherson −64%. Part 1 of a series on city money."
+  },
   {
     id: "eu-vetoes-en",
     translation: "eu-vetoes",
