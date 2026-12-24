@@ -33,11 +33,12 @@ window.TOPICS = [
 window.ARTICLES = [
   {
     id: "city-budgets-2",
-    title: "Хто виграв від переїзду: люди поїхали на захід, а податки — ні",
+    translation: "city-budgets-2-en",
+    title: "Хто виграв від переїзду: ФОПи поїхали на захід, а зарплатні податки — ні",
     file: "articles/economy/city-budgets-2.html",
     topic: "economy",
     tags: ["місцеві бюджети", "переселенці", "релокація бізнесу", "єдиний податок", "ПДФО"],
-    date: "2026-12-23",
+    date: "2026-12-24",
     lang: "uk",
     read: 12,
     excerpt: "ФОПи переїхали на захід, а ПДФО залишився з роботодавцями. Переселенці, релокація компаній і бюджети 23 міст у цінах 2021 року. Частина 2 серії про гроші міст."
@@ -184,6 +185,19 @@ window.ARTICLES = [
   },
 
   // ── English translations ──
+  {
+    id: "city-budgets-2-en",
+    translation: "city-budgets-2",
+    title: "Who won from the move: sole proprietors went west, payroll taxes did not",
+    file: "articles/economy/city-budgets-2-en.html",
+    topic: "economy",
+    tags: ["local budgets", "displaced people", "business relocation", "single tax", "personal income tax"],
+    date: "2026-12-24",
+    lang: "en",
+    read: 12,
+    excerpt: "Sole proprietors moved west, but income tax stayed with employers. Displaced people, company relocation and the budgets of 23 cities in 2021 prices. Part 2 of a series on city money."
+  },
+
   {
     id: "city-budgets-1-en",
     translation: "city-budgets-1",
