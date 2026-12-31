@@ -32,6 +32,19 @@ window.TOPICS = [
 
 window.ARTICLES = [
   {
+    id: "telegram-90",
+    translation: "telegram-90-en",
+    title: "«До 90% через Telegram»: звідки взялася цифра і що дасть заборона",
+    file: "articles/defense/telegram-90.html",
+    topic: "defense",
+    tags: ["Telegram", "вербування", "заборона соцмереж", "СБУ", "дезінформація"],
+    date: "2027-01-02",
+    lang: "uk",
+    read: 12,
+    excerpt: "Хто назвав 90%, що насправді рахувала Нацполіція, як Росія вербує без Telegram і що показали заборони в Україні, ЄС, Росії та Австралії."
+  },
+
+  {
     id: "city-budgets-2",
     translation: "city-budgets-2-en",
     title: "Хто виграв від переїзду: ФОПи поїхали на захід, а зарплатні податки — ні",
@@ -185,6 +198,19 @@ window.ARTICLES = [
   },
 
   // ── English translations ──
+  {
+    id: "telegram-90-en",
+    translation: "telegram-90",
+    title: "“Up to 90% via Telegram”: where the number came from and what a ban would do",
+    file: "articles/defense/telegram-90-en.html",
+    topic: "defense",
+    tags: ["Telegram", "recruitment", "social media bans", "SBU", "disinformation"],
+    date: "2027-01-02",
+    lang: "en",
+    read: 12,
+    excerpt: "Who gave the 90% figure, what the police actually counted, how Russia recruits without Telegram, and what bans showed in Ukraine, the EU, Russia and Australia."
+  },
+
   {
     id: "city-budgets-2-en",
     translation: "city-budgets-2",
