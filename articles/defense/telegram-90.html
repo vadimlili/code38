@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«До 90% через Telegram»: звідки взялася цифра і що дасть заборона — CODE38</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f12;--bg2:#101318;--panel:#13161b;--line:#1f2329;--line2:#2a2f38;
+  --text:#dfe3ea;--muted:#b8bec8;--dim:#a3a9b4;--amber:#c8a96e;--amber-dim:#7a6640;
+  --red:#e05c5c;--green:#5cb87a;--blue:#5aa7c8;--violet:#9b8fe0;--grey:#8e95a0;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --serif:'Inter',system-ui,sans-serif;--display:'Playfair Display',Georgia,serif;--heading:#f0f2f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--serif);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px)}
+a{color:var(--amber);text-decoration:none;border-bottom:1px solid var(--amber-dim)}
+a:hover{color:#e8c98e;border-bottom-color:#e8c98e}
+::selection{background:var(--amber);color:#000}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--amber);width:0;z-index:100}
+
+.topbar{font-family:var(--mono);border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.topbar .in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar b{color:var(--amber);font-weight:600}
+
+header.hero{max-width:1080px;margin:0 auto;padding:72px 24px 48px;border-bottom:1px solid var(--line)}
+.stamp{font-family:var(--mono);display:inline-block;border:1.5px solid var(--red);color:var(--red);padding:4px 12px;font-size:12.5px;font-weight:700;letter-spacing:.22em;transform:rotate(-2deg);margin-bottom:28px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+h1{font-family:var(--display);color:var(--heading);font-size:clamp(32px,5.4vw,56px);line-height:1.13;font-weight:900;max-width:940px}
+h1 span{color:var(--amber);font-style:italic}
+.lede{font-size:clamp(17px,2vw,19px);font-weight:300;line-height:1.6;color:var(--muted);max-width:760px;margin-top:28px}
+.meta{font-family:var(--mono);display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.meta div span{display:block;color:var(--dim);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px}
+
+.layout{max-width:1080px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px}
+nav.toc{font-family:var(--mono);position:sticky;top:24px;align-self:start;padding-top:56px;font-size:12px}
+nav.toc .h{color:var(--dim);letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;margin-bottom:14px}
+nav.toc ol{list-style:none;border-left:1px solid var(--line)}
+nav.toc li a{display:block;border:0;color:var(--muted);padding:5px 0 5px 14px;margin-left:-1px;border-left:1px solid transparent;line-height:1.4}
+nav.toc li a:hover,nav.toc li a.on{color:var(--amber);border-left-color:var(--amber)}
+nav.toc li a i{font-style:normal;color:var(--dim);margin-right:6px}
+
+main{padding:56px 0 40px;max-width:760px;min-width:0}
+main p{margin-bottom:1.25em}
+main p.serif{font-size:18px;font-weight:300;line-height:1.7}
+.quote{border-left:2px solid var(--amber);padding:6px 0 6px 20px;margin:28px 0;font-family:var(--display);font-style:italic;font-size:22px;line-height:1.45;color:var(--heading)}
+
+section.file{padding-top:56px;margin-top:40px;border-top:1px dashed var(--line2)}
+.fhead{font-family:var(--mono);display:flex;align-items:baseline;gap:14px;margin-bottom:8px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);flex-wrap:wrap}
+.fhead .no{color:var(--amber);font-weight:700}
+.fhead .tag{border:1px solid var(--line2);padding:1px 8px;color:var(--muted)}
+h2{font-family:var(--display);color:var(--heading);font-size:clamp(24px,3vw,32px);line-height:1.22;font-weight:700;margin-bottom:22px}
+h3{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:600;margin:30px 0 12px;display:flex;align-items:center;gap:10px}
+h3::before{content:"";width:14px;height:1px;background:var(--amber)}
+
+ul.blind{list-style:none;margin:0 0 1.3em}
+ul.blind li{position:relative;padding-left:26px;margin-bottom:.8em}
+ul.blind li::before{content:"✕";position:absolute;left:0;top:0;color:var(--red);font-weight:700}
+ul.plus{list-style:none;margin:0 0 1.3em}
+ul.plus li{position:relative;padding-left:26px;margin-bottom:.8em}
+ul.plus li::before{content:"+";position:absolute;left:2px;top:0;color:var(--green);font-weight:700}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
+.facts div{background:var(--panel);padding:14px 16px}
+.facts b{display:block;font-family:var(--display);font-size:24px;color:var(--amber);font-weight:700;line-height:1.2}
+.facts span{font-family:var(--mono);font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+
+.src{margin:32px 0 8px;border:1px solid var(--line2);background:var(--bg2)}
+.src .sh{font-family:var(--mono);display:flex;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line2);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--green)}
+.src .sh em{font-style:normal;color:var(--dim)}
+.src ul{list-style:none;padding:12px 14px}
+.src li{padding:7px 0 7px 22px;position:relative;font-size:13.5px;line-height:1.55;border-bottom:1px dotted var(--line)}
+.src li:last-child{border-bottom:0}
+.src li::before{content:"→";position:absolute;left:0;color:var(--green)}
+.src li small{font-family:var(--mono);display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+.note{border:1px solid var(--line2);background:var(--panel);padding:18px 20px;margin:24px 0;font-size:14.5px;line-height:1.65}
+.note .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.note p:last-child{margin-bottom:0}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0}
+.split div{background:var(--panel);padding:22px}
+.split .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:10px}
+.split p{font-size:14px;margin:0}
+
+/* ledger */
+.ledger{border:1px solid var(--line2);margin:26px 0;font-size:14px}
+.ledger .row{display:grid;grid-template-columns:96px 1fr 1fr;border-bottom:1px solid var(--line)}
+.ledger .row:last-child{border-bottom:0}
+.ledger .row>div{padding:12px 14px;line-height:1.5}
+.ledger .hd{background:var(--bg2);font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.ledger .when{font-family:var(--mono);font-size:12px;color:var(--amber)}
+.ledger .when b{display:block;color:var(--text);font-weight:600;margin-top:2px}
+.ledger .got{color:var(--muted);border-left:1px dashed var(--line2)}
+.ledger .got b{color:var(--red);font-weight:600}
+
+/* charts */
+.chart{border:1px solid var(--line2);background:var(--bg2);margin:30px 0;position:relative}
+.chart .ch{font-family:var(--mono);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.chart .ch em{font-style:normal;color:var(--dim)}
+.chart .cb{padding:14px}
+.chart .cap{font-size:13px;color:var(--muted);padding:0 14px 14px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:9px;height:9px;display:inline-block}
+.chip.on{color:var(--heading);border-color:var(--amber)}
+.chip.off{opacity:.4}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gwrap{display:flex}
+.gwrap .scroll{flex:1;min-width:0}
+#ganttL{flex:0 0 92px}
+svg text{font-family:var(--mono)}
+#tip{position:absolute;z-index:20;max-width:320px;background:#0b0d10;border:1px solid var(--amber-dim);padding:12px 14px;font-size:13px;line-height:1.5;color:var(--text);box-shadow:0 8px 30px rgba(0,0,0,.6);display:none}
+#tip .tt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+#tip .tg{color:var(--muted);margin-top:6px}
+#tip .tg b{color:var(--red);font-weight:600}
+#tip .ts{margin-top:8px;font-family:var(--mono);font-size:11.5px}
+#tip .ts a{display:inline-block;margin-right:10px}
+#tip .tx{position:absolute;right:8px;top:4px;cursor:pointer;color:var(--dim);font-family:var(--mono)}
+
+.final{margin:40px 0 0;padding:28px;border:1px solid var(--amber-dim);background:linear-gradient(180deg,rgba(200,169,110,.06),transparent)}
+.final p{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.65;margin:0}
+
+footer{border-top:1px solid var(--line);margin-top:72px}
+footer .in{font-family:var(--mono);max-width:1080px;margin:0 auto;padding:36px 24px 56px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+footer b{color:var(--text)}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr;gap:0}
+  nav.toc{display:none}
+  main{padding-top:32px}
+  .split{grid-template-columns:1fr}
+  header.hero{padding-top:48px}
+  body{font-size:15.5px}
+  .ledger .row{grid-template-columns:1fr}
+  .ledger .got{border-left:0;border-top:1px dashed var(--line2)}
+  .ledger .hd{display:none}
+}
+
+ul.dash{list-style:none;margin:0 0 1.3em}
+ul.dash li{position:relative;padding-left:26px;margin-bottom:.8em}
+ul.dash li::before{content:"";position:absolute;left:0;top:.85em;width:14px;height:1px;background:var(--amber)}
+.hb .r{display:grid;grid-template-columns:230px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:6px 0;font-size:13.5px;line-height:1.35}
+.hb .r.j{padding-top:0;margin-top:-4px}
+.hb .r small{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:2px}
+.hb .r>i{position:relative;height:14px;background:var(--panel);display:block}
+.hb .r>i b{position:absolute;left:0;top:0;height:14px;background:var(--amber);border-radius:0 4px 4px 0}
+.hb .r>i b.rg{opacity:.45}.hb .r>i b.g{background:var(--grey)}
+.hb .r>em{font-family:var(--mono);font-style:normal;font-size:12.5px;white-space:nowrap}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:7px}
+.st{display:flex;gap:2px;height:40px}
+.st div{display:flex;align-items:center;justify-content:center;color:#0d0f12;font-family:var(--mono);font-size:13px;font-weight:700;min-width:0}
+.ledger .row{grid-template-columns:150px 1fr 1fr}
+.dt .when b{font-size:16px;color:var(--amber)}
+ol.all{padding-left:26px;font-size:13.5px;line-height:1.55}
+ol.all li{margin-bottom:8px;overflow-wrap:anywhere}
+@media (max-width:860px){.bt .row>div:nth-child(n+2)::before{display:block;font-family:var(--mono);font-size:11px;color:var(--dim);margin-bottom:3px}.bt .row>div:nth-child(2)::before{content:"Змінилося"}.bt .row>div:nth-child(3)::before{content:"Не змінилося"}.facts{grid-template-columns:1fr}.ledger .row{grid-template-columns:1fr}.hb .r{grid-template-columns:minmax(0,1fr) 56px;gap:4px 10px}.hb .r>span{grid-column:1/-1}.hb .r.j>span{display:none}}
+</style>
+<!-- seo -->
+<meta name="description" content="Хто назвав 90%, що насправді рахувала Нацполіція, як Росія вербує без Telegram і що показали заборони в Україні, ЄС, Росії та Австралії.">
+<link rel="canonical" href="https://code38.com.ua/articles/defense/telegram-90.html">
+<meta property="og:site_name" content="CODE38">
+<meta property="og:type" content="article">
+<meta property="og:title" content="«До 90% через Telegram»: звідки взялася цифра і що дасть заборона">
+<meta property="og:description" content="Хто назвав 90%, що насправді рахувала Нацполіція, як Росія вербує без Telegram і що показали заборони в Україні, ЄС, Росії та Австралії.">
+<meta property="og:url" content="https://code38.com.ua/articles/defense/telegram-90.html">
+<meta property="og:image" content="https://code38.com.ua/assets/og/telegram-90.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="«До 90% через Telegram»: звідки взялася цифра і що дасть заборона">
+<meta name="twitter:description" content="Хто назвав 90%, що насправді рахувала Нацполіція, як Росія вербує без Telegram і що показали заборони в Україні, ЄС, Росії та Австралії.">
+<meta name="twitter:image" content="https://code38.com.ua/assets/og/telegram-90.jpg">
+<link rel="icon" href="https://code38.com.ua/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="uk" href="https://code38.com.ua/articles/defense/telegram-90.html">
+<link rel="alternate" hreflang="en" href="https://code38.com.ua/articles/defense/telegram-90-en.html">
+<link rel="alternate" hreflang="x-default" href="https://code38.com.ua/articles/defense/telegram-90.html">
+<link rel="alternate" type="application/rss+xml" title="CODE38" href="https://code38.com.ua/feed.xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "«До 90% через Telegram»: звідки взялася цифра і що дасть заборона", "description": "Хто назвав 90%, що насправді рахувала Нацполіція, як Росія вербує без Telegram і що показали заборони в Україні, ЄС, Росії та Австралії.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "inLanguage": "uk", "keywords": "Telegram, вербування, заборона соцмереж, СБУ, дезінформація", "author": {"@type": "Person", "name": "vadim.li", "url": "https://code38.com.ua/about.html"}, "publisher": {"@type": "Organization", "name": "CODE38", "url": "https://code38.com.ua/", "logo": {"@type": "ImageObject", "url": "https://code38.com.ua/assets/logo.png"}}, "image": "https://code38.com.ua/assets/og/telegram-90.jpg", "mainEntityOfPage": "https://code38.com.ua/articles/defense/telegram-90.html"}</script>
+<script data-goatcounter="https://vadim.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- /seo -->
+</head>
+<body>
+<div id="progress"></div>
+<div class="topbar"><div class="in">
+  <div><b>CODE38</b> / аналітика / безпека</div>
+  <div>CASE FILE № TG-90 · ПЕРЕВІРКА ЦИФРИ</div>
+</div></div>
+
+<header class="hero">
+  <div class="stamp">БЕЗ МЕТОДИКИ</div>
+  <div class="kicker">Україна · Telegram і вербування</div>
+  <h1>«До 90% через Telegram»: звідки взялася цифра і <span>що дасть заборона</span></h1>
+  <p class="lede">Telegram справді фігурує в більшості відомих справ про вербування. Але цифру 90% публічно ніхто не підтвердив розрахунком, а доказів, що блокування зменшить кількість завербованих, я не знайшов. Розбираю, що відомо точно, а що ні.</p>
+  <div class="meta">
+    <div><span>Автор</span>vadim.li</div>
+    <div><span>Читання</span>≈ 12 хв</div>
+    <div><span>Дані станом на</span>30 грудня 2026</div>
+    <div><span>Джерела</span>СБУ, Нацполіція, ICCT, eSafety, ООН</div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Зміст">
+    <div class="h">// Зміст справи</div>
+    <ol>
+      <li><a href="#intro"><i>00</i>Чому я взявся за цю цифру</a></li>
+      <li><a href="#origin"><i>01</i>Звідки взялися 90%</a></li>
+      <li><a href="#known"><i>02</i>Що відомо про підлітків</a></li>
+      <li><a href="#beyond"><i>03</i>Росія без Telegram</a></li>
+      <li><a href="#bans"><i>04</i>Що дали заборони</a></li>
+      <li><a href="#control"><i>05</i>Безпека чи контроль</a></li>
+      <li><a href="#deaths"><i>06</i>Від чого гинуть українці</a></li>
+      <li><a href="#fair"><i>07</i>Аргументи за заборону</a></li>
+      <li><a href="#todo"><i>08</i>Що робити</a></li>
+      <li><a href="#outro"><i>∎</i>Мій висновок</a></li>
+      <li><a href="#sources"><i>→</i>Джерела</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <div id="intro">
+      <p class="serif">У грудні 2026 року, після загибелі 13-річної доньки Любові Цибульської, в Україні знову заговорили про заборону Telegram. 23 грудня «Цензор.НЕТ» вийшов із заголовком: «До 90% вербування дітей для терактів, суїцидів та отруєння військових здійснюється через Telegram». Цифра звучить як вирок. Я вирішив подивитися, на чому вона стоїть.</p>
+      <p>Спершу я думав, що вона не має жодного підґрунтя. Це не так. Правоохоронці називають Telegram головним каналом, і відкриті дані їм не суперечать. Проте між «головний канал» і «90% вербування дітей» лежить відстань, яку ніхто публічно не пояснив. А з жодної з цих цифр не випливає, що після блокування дітей вербуватимуть менше.</p>
+      <div class="note"><div class="lab">// Мій інтерес</div><p>CODE38 публікує анонси статей у Telegram, тож заборона зачепила б і мене. Тому під кожним розділом є посилання, за якими мене можна перевірити.</p></div>
+    </div>
+
+    <section class="file" id="origin">
+      <div class="fhead"><span class="no">01</span><span class="tag">Першоджерело</span></div>
+      <h2>Звідки взялися 90%</h2>
+      <p>Цифру назвав Ярослав Юрчишин, голова парламентського Комітету з питань свободи слова. Він сказав «від 80 до 90 відсотків» і послався на статистику Нацполіції та СБУ. Ні документа, ні періоду, ні кількості справ у матеріалі немає. До заголовка потрапила верхня межа діапазону.</p>
+      <p>Найближча офіційна цифра, яку я знайшов, інша. У червні заступник голови Нацполіції Андрій Нєбитов повідомив, що 82% <em>розкритих терактів</em> вчинили люди, завербовані через Telegram. Ідеться про виконавців будь-якого віку, а не про дітей, і лише про розкриті справи. За його ж даними, у 2026 році на той момент було 22 теракти, з них розкрито 18. Чи рахували 82% саме від цих вісімнадцяти, у публікаціях не сказано. Якщо так, то одна справа змінює результат більш як на п’ять відсоткових пунктів.</p>
+      <p>Ще раніше, у лютому, міністр внутрішніх справ Ігор Клименко оцінив частку Telegram інакше: «думаю, десь половина».</p>
+
+      <div class="chart" role="img" aria-label="П’ять оцінок частки Telegram: Клименко близько 50 відсотків, підрахунок публічних випадків 73, Нєбитов 82, Юрчишин у грудні 80–90, Юрчишин у лютому 100">
+        <div class="ch"><span>П’ять оцінок частки Telegram</span><em>% випадків</em></div>
+        <div class="cb hb">
+          <div class="r" title="Клименко, 23.02.2026: приблизна оцінка"><span>Клименко, МВС<small>лютий: підпали, вибухівка, розвіддані</small></span><i><b style="width:50%"></b></i><em>≈50</em></div>
+          <div class="r" title="30 із 41 публічно описаного випадку, 2023–2026"><span>Публічні випадки<small>неповнолітні, 30 із 41, 2023–2026</small></span><i><b style="width:73%"></b></i><em>73</em></div>
+          <div class="r" title="Нєбитов, 08.06.2026: розкриті теракти"><span>Нєбитов, Нацполіція<small>червень: розкриті теракти, будь-який вік</small></span><i><b style="width:82%"></b></i><em>82</em></div>
+          <div class="r" title="Юрчишин, 23.12.2026: діапазон 80–90"><span>Юрчишин, Рада<small>грудень: вербування дітей</small></span><i><b style="width:80%;border-radius:0"></b><b class="rg" style="left:80%;width:10%"></b></i><em>80–90</em></div>
+          <div class="r" title="Юрчишин, лютий 2026: справи СБУ"><span>Юрчишин, Рада<small>лютий: справи СБУ про загрози нацбезпеці</small></span><i><b style="width:100%"></b></i><em>100</em></div>
+        </div>
+        <div class="cap">Стовпчики не можна порівнювати напряму: кожна оцінка рахує інше. Приглушена частина показує діапазон. Джерела: weukraine.tv, LB.ua, Суспільне, «Цензор.НЕТ», ІМІ.</div>
+      </div>
+
+      <p>Рядок «73%» узято з блогу самого Юрчишина на LB.ua: з 41 публічно описаного випадку вербування неповнолітніх Telegram фігурував у 30. Звідки вибірка, він не пояснює. Але це єдина оцінка, де видно і чисельник, і знаменник, і саме про дітей. І вона нижча за ту, що пішла в заголовок.</p>
+      <p>Окреме питання — суїциди, які заголовок ставить в один ряд із терактами. Василь Богдан, який керує ювенальною превенцією Нацполіції, у тому ж матеріалі каже: поліція не встановила фактів, які б підтверджували відновлення «груп смерті». Стверджувати, що самогубства спричинив саме Telegram, він не береться. Причин, за його словами, може бути кілька, а в цій справі перевіряють усі версії.</p>
+      <div class="quote">Перевірити «90%» неможливо: невідомо, від чого їх рахували.</div>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>6 джерел</em></div><ul>
+        <li><a href="https://censor.net/ua/resonance/4040158/do-90-verbuvannia-ditei-dlia-teraktiv-suitsydiv-ta-otruiennia-viiskovykh-zdiisniuietsia-cherez" target="_blank" rel="noopener">«Цензор.НЕТ», 23.12.2026 — слова Юрчишина і Богдана</a></li>
+        <li><a href="https://suspilne.media/1325877-nacpolicia-82-rozkritih-teraktiv-v-ukraini-vcineno-ludmi-zaverbovanimi-cerez-telegram/" target="_blank" rel="noopener">Суспільне, 08.06.2026 — Нєбитов про 82% і про блокування</a></li>
+        <li><a href="https://www.rbc.ua/rus/news/chvert-zatrimanih-pidlitki-natspolitsiya-1780927760.html" target="_blank" rel="noopener">РБК-Україна, 08.06.2026 — 22 теракти, 18 розкрито</a></li>
+        <li><a href="https://weukraine.tv/novyny/polovina-diversij-cherez-telegram-mvs-i-sbu-vistupili-za-vrehuljuvannja-mesendzhera" target="_blank" rel="noopener">«Ми — Україна» — Клименко про «десь половину», брифінг 23.02.2026</a></li>
+        <li><a href="https://lb.ua/blog/yaroslav_yurchyshyn/791810_skilki_sche_ditey_mi_maiemo.html" target="_blank" rel="noopener">LB.ua, блог Юрчишина, грудень 2026 — 30 із 41 випадку</a></li>
+        <li><a href="https://imi.org.ua/news/yurchyshyn-ofis-prezydenta-zablokuvav-dokumenty-sbu-gur-ta-natspolitsiyi-shchodo-sanktsij-proty-telegram" target="_blank" rel="noopener">ІМІ, 23.12.2026 — «100% справ СБУ» та хронологія дискусії</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="known">
+      <div class="fhead"><span class="no">02</span><span class="tag">Масштаб</span></div>
+      <h2>Що відомо про завербованих підлітків</h2>
+      <p>Проблема реальна, і применшувати її я не збираюся. У відповіді на запит Радіо Свобода СБУ назвала 365 неповнолітніх, яких російські спецслужби залучили у 2024–2026 роках. Це майже 26,4% усіх завербованих. Найчастіше дітей використовують для підпалів, а також для виготовлення й закладання вибухівки.</p>
+      <div class="facts">
+        <div><b>365</b><span>неповнолітніх залучила РФ у 2024–2026 (СБУ)</span></div>
+        <div><b>45</b><span>неповнолітнім повідомили про підозру від початку великої війни (Офіс генпрокурора)</span></div>
+        <div><b>23</b><span>неповнолітні вже мають обвинувальні вироки (Офіс генпрокурора)</span></div>
+      </div>
+      <p>Офіс генпрокурора називає основним способом вербування спілкування в соцмережах, «особливо Telegram». Згадує також сервіси знайомств і шпигунські програми на телефонах дітей. СБУ у своїй відповіді говорить ширше: соцмережі, месенджери, онлайн-ігри. Частки Telegram у цих відповідях немає.</p>
+      <p>Є і справи, де в ланцюжку були інші платформи:</p>
+      <ul class="dash">
+        <li><b>Буча, 23 березня 2026.</b> 21-річний підозрюваний у підриві познайомився з куратором у комп’ютерній грі. За кожне завдання обіцяли 25 тисяч гривень. Поранено двох правоохоронців.</li>
+        <li><b>Чоп, 16 квітня 2026.</b> Дев’ятикласник відкрив стрілянину в ліцеї й поранив однокласника. За даними поліції, знайомство почалося в онлайн-грі, далі перейшло в месенджер, який не назвали. Підлітку погрожували розправою над близькими.</li>
+        <li><b>Танки онлайн.</b> Financial Times писала, що в Україні вербувальники часто шукають підлітків у чаті гри World of Tanks, а потім переводять розмову в Telegram.</li>
+        <li><b>Кіровоградщина й Одещина, квітень 2026.</b> У справі про підготовку терактів у школах правоохоронці назвали відразу дві платформи: Telegram і TikTok.</li>
+      </ul>
+      <p>Чотири приклади не є статистикою. Вони показують інше: «завербували через Telegram» може описувати лише один відрізок шляху. Знайти дитину можуть в одному місці, а давати завдання в іншому. Без методики незрозуміло, який відрізок рахує поліція.</p>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>6 джерел</em></div><ul>
+        <li><a href="https://www.radiosvoboda.org/a/news-pidlitky-verbuvannia-spetssluzhby-rosiyi/33907605.html" target="_blank" rel="noopener">Радіо Свобода, листопад 2026 — відповіді СБУ та Офісу генпрокурора</a></li>
+        <li><a href="https://fakty.com.ua/ua/proisshestvija/20260324-zaverbuvali-cherez-onlajn-gru-ogolosheno-pidozru-vikonavczyu-teraktu-v-buchi/" target="_blank" rel="noopener">Факти ICTV, 24.03.2026 — Буча</a></li>
+        <li><a href="https://kyiv24.news/news/terakt-na-zakarpatti-pidlitka-yakyj-vlashtuvav-strilyanynu-zaverbuvaly-rosiyany-cherez-onlajn-gru" target="_blank" rel="noopener">Київ24 — Чоп, заява поліції Закарпаття</a></li>
+        <li><a href="https://www.irishtimes.com/world/middle-east/2026/06/08/teenagers-enlisted-as-agents-of-mayhem-by-russia-and-iran/" target="_blank" rel="noopener">Financial Times / Irish Times, 08.06.2026 — підлітки-агенти</a></li>
+        <li><a href="https://texty.org.ua/fragments/117314/rosiya-zaverbuvala-pidlitkiv-dlya-teraktiv-u-dvox-ukrayinskyx-shkolax-sbu-ta-nacpoliciya-zapobihly-masovym-ubyvstvam-foto/" target="_blank" rel="noopener">Texty.org.ua, 23.04.2026 — підготовка терактів у школах</a></li>
+        <li><a href="https://www.slidstvo.info/news/v-ukraini-doslidyly-tsykl-verbuvannia-ditey-80-nepovnolitnikh-vykonuvaly-zavdannia-cherez-hroshi/" target="_blank" rel="noopener">Слідство.Інфо, 25.09.2026 — дослідження циклу вербування дітей</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="beyond">
+      <div class="fhead"><span class="no">03</span><span class="tag">ЄС і США</span></div>
+      <h2>Росія без Telegram</h2>
+      <p>Найдокладніші відкриті дані про канали вербування я знайшов не в Україні. Міжнародний центр боротьби з тероризмом у Гаазі (ICCT) разом з аналітичним центром GLOBSEC розібрав 110 диверсійних інцидентів у Європі від січня 2022 до липня 2025 року. Там, де шлях вербування вдалося встановити, картина така.</p>
+      <div class="chart" role="img" aria-label="Шляхи вербування в Європі: онлайн із Telegram близько 48 відсотків, онлайн без Telegram близько 7, особистий контакт 44">
+        <div class="ch"><span>Як Росія вербувала виконавців у Європі</span><em>% випадків із відомим шляхом</em></div>
+        <div class="cb">
+          <div class="lg"><span><i style="background:#c8a96e"></i>Онлайн, Telegram</span><span><i style="background:#8e95a0"></i>Онлайн, інше</span><span><i style="background:#5aa7c8"></i>Особистий контакт</span></div>
+          <div class="st"><div style="flex:48;background:#c8a96e" title="Онлайн, Telegram: ≈48%">≈48</div><div style="flex:7;background:#8e95a0" title="Онлайн без Telegram: ≈7%">≈7</div><div style="flex:44;background:#5aa7c8" title="Особистий контакт: 44%">44</div></div>
+        </div>
+        <div class="cap">У звіті сказано: онлайн 55%, із них Telegram 88%; особисто 44%. Поділ онлайн-частини на 48 і 7 — мій розрахунок. Кількості випадків із відомим шляхом у розділі про вербування я не знайшов. Джерело: ICCT/GLOBSEC, вересень 2025.</div>
+      </div>
+      <p>Цей звіт б’є по обох таборах. Серед онлайн-каналів Telegram домінує майже повністю: Viber згадано лише у трьох випадках. Але 44% припадає на особистий контакт, часто через уже завербованих посередників. Цю частину блокування застосунку не зачіпає взагалі.</p>
+      <h3>Пропаганда: великі західні платформи</h3>
+      <p>Вербування і пропаганда — різні речі, тому рахую їх окремо. Помітні кампанії проти Заходу Росія вела на платформах, які ніхто не називає російськими.</p>
+      <ul class="dash">
+        <li><b>США: YouTube, TikTok, Instagram, X.</b> У вересні 2024 року Мін’юст США висунув обвинувачення двом працівникам RT. За версією слідства, вони влили майже 10 млн доларів в американську компанію, яка випустила майже 2 000 роликів. Лише на YouTube їх переглянули понад 16 млн разів. Це обвинувачення, а не вирок.</li>
+        <li><b>ЄС: Facebook.</b> Дослідники CheckFirst, Reset.tech та AI Forensics нарахували понад 8 000 політичних оголошень, пов’язаних із російським Агентством соціального проєктування. Meta отримала за них близько 338 тисяч доларів від серпня 2023 до жовтня 2024 року. Цілили у Францію, Німеччину, Польщу та Італію.</li>
+        <li><b>Підроблені сайти.</b> Кампанія Doppelganger («Двійник») копіювала сторінки відомих медіа, зокрема The Washington Post і Fox News. Мін’юст США вилучив 32 домени.</li>
+      </ul>
+      <h3>До інтернету</h3>
+      <p>КДБ вистачало газет. 17 липня 1983 року індійська Patriot надрукувала листа про те, що СНІД нібито створив Пентагон. У вересні 1985-го КДБ просив болгарських колег поширювати цю версію за кордоном, а 1986 року до кампанії долучилася східнонімецька Штазі. Документи про це опублікував Центр Вільсона. Канали відтоді змінилися кілька разів, замовник лишився.</p>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>5 джерел</em></div><ul>
+        <li><a href="https://icct.nl/sites/default/files/2025-09/Russia%20Crime%20Terror%20Nexus_Criminality%20as%20a%20Tool.pdf" target="_blank" rel="noopener">ICCT/GLOBSEC, вересень 2025 — Russia’s Crime–Terror Nexus (PDF)</a></li>
+        <li><a href="https://www.justice.gov/archives/opa/pr/two-rt-employees-indicted-covertly-funding-and-directing-us-company-published-thousands" target="_blank" rel="noopener">Мін’юст США, 04.09.2024 — обвинувачення працівникам RT</a></li>
+        <li><a href="https://checkfirst.network/?p=2847" target="_blank" rel="noopener">CheckFirst, січень 2025 — Influence by Design</a></li>
+        <li><a href="https://www.npr.org/2024/09/04/nx-s1-5100329/us-russia-election-interference-bots-2024" target="_blank" rel="noopener">NPR, 04.09.2024 — Doppelganger і 32 домени</a></li>
+        <li><a href="https://www.wilsoncenter.org/blog-post/operation-denver-kgb-and-stasi-disinformation-regarding-aids" target="_blank" rel="noopener">Wilson Center — операція «Денвер», документи КДБ і Штазі</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="bans">
+      <div class="fhead"><span class="no">04</span><span class="tag">Досвід</span></div>
+      <h2>Що дали заборони</h2>
+      <p>Я шукав відповідь на вузьке питання: чи є приклад, де після блокування платформи стало менше завербованих. Не знайшов жодного. Є дані про аудиторію, активність і шкідливий контент, і вони неоднозначні.</p>
+      <div class="ledger bt">
+        <div class="row hd"><div>Де</div><div>Що змінилося</div><div>Що не змінилося</div></div>
+        <div class="row"><div class="when">Україна<b>«ВКонтакте», 2017</b></div><div>Активність різко впала, і в проросійських користувачів приблизно так само, як у проукраїнських.</div><div class="got">Через місяць принаймні 90% користувачів і далі заходили в мережу, найімовірніше через VPN (захищене з’єднання, що обходить блокування).</div></div>
+        <div class="row"><div class="when">ЄС<b>RT і Sputnik, з 2022</b></div><div>Дзеркала німецького RT збирали близько третини колишнього трафіку.</div><div class="got">У шести країнах провайдери заблокували менш як чверть спроб доступу.</div></div>
+        <div class="row"><div class="when">Росія<b>Telegram, 2025–2026</b></div><div>Щоденна аудиторія впала до 30,5 млн у листопаді, це мінус 55% за рік.</div><div class="got">Аудиторія месенджерів не зникла: державний Max у серпні мав 69,9 млн щоденних користувачів.</div></div>
+        <div class="row"><div class="when">Австралія<b>соцмережі до 16 років, з 10.12.2025</b></div><div>Менше дітей мають акаунти, рідше бачать шкідливий контент і кібербулінг.</div><div class="got">Частота користування, сон, самооцінка й самотність майже ті самі.</div></div>
+      </div>
+      <p>«ВКонтакте» — найсильніший аргумент проти тези «заборони не працюють». Євген Головченко з Копенгагенського університету порівняв користувачів материкової України та Криму, де блокування не діяло. VPN був доступний, але активність усе одно впала. Тож заборона здатна обвалити активність на платформі. Чи обвалить вона вербування, дослідження не вимірювало. На мою думку, куратор, якому платять за результат, має більше причин змінити застосунок, ніж користувач стрічки. Це міркування, а не факт.</p>
+      <h3>Австралія: перший вимір</h3>
+      <div class="chart" role="img" aria-label="Австралія до закону і через пів року: мають акаунт 49,3 і 42,3; бачили шкідливий контент 37,9 і 29,9; кібербулінг 17,0 і 13,4 відсотка">
+        <div class="ch"><span>Діти 10–15 років до закону і через пів року</span><em>% опитаних</em></div>
+        <div class="cb hb">
+          <div class="lg"><span><i style="background:#8e95a0"></i>До закону</span><span><i style="background:#c8a96e"></i>Через пів року</span></div>
+          <div class="r" title="До закону 49,3%"><span>Мають акаунт</span><i><b class="g" style="width:49.3%"></b></i><em>49,3</em></div>
+          <div class="r j" title="Через пів року 42,3%"><span></span><i><b style="width:42.3%"></b></i><em>42,3</em></div>
+          <div class="r" title="До закону 37,9%"><span>Бачили шкідливий контент</span><i><b class="g" style="width:37.9%"></b></i><em>37,9</em></div>
+          <div class="r j" title="Через пів року 29,9%"><span></span><i><b style="width:29.9%"></b></i><em>29,9</em></div>
+          <div class="r" title="До закону 17,0%"><span>Зазнали кібербулінгу</span><i><b class="g" style="width:17%"></b></i><em>17,0</em></div>
+          <div class="r j" title="Через пів року 13,4%"><span></span><i><b style="width:13.4%"></b></i><em>13,4</em></div>
+        </div>
+        <div class="cap">Опитано 1 427 дітей і по одному з батьків. Звіт не стверджує, що зміни спричинив саме закон. Джерело: eSafety, 10.12.2026.</div>
+      </div>
+      <p>За той самий час частка батьків, які не знали, що дитина користується соцмережами, зросла з 23,2% до 28,4%.</p>
+      <h3>А що в ЄС</h3>
+      <p>Результатів національних вікових заборон у ЄС я не знайшов, бо міряти ще нічого. Закон Греції для дітей до 15 років набуває чинності лише 1 січня 2027-го. Італія ухвалила свій 16 грудня, але він ще має пройти процедуру повідомлення ЄС. У Франції Конституційна рада скасувала заборону в серпні. Єврокомісія у вересні запропонувала спільний KIDS Act, який досі не ухвалено. Хто посилається на «успішний досвід ЄС», випереджає події.</p>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>7 джерел</em></div><ul>
+        <li><a href="https://jop.blogs.uni-hamburg.de/?p=888" target="_blank" rel="noopener">Є. Головченко, блог The Journal of Politics — ефект блокування «ВКонтакте»</a></li>
+        <li><a href="https://www.advanced-television.com/2025/08/07/report-auditing-the-eus-ban-of-russian-state-media/" target="_blank" rel="noopener">Advanced Television, 07.08.2025 — аудит ISD щодо заборони російських медіа в ЄС</a></li>
+        <li><a href="https://www.isdglobal.org/digital-dispatch/the-achilles-heel-of-eus-media-sanctions-reassessing-rt-deutsch-access-ahead-of-germanys-2025-federal-election/" target="_blank" rel="noopener">ISD, лютий 2025 — дзеркала RT Deutsch</a></li>
+        <li><a href="https://finance.yahoo.com/media-advertising/articles/telegram-loses-more-half-daily-135123130.html" target="_blank" rel="noopener">bne IntelliNews / Yahoo, 26.12.2026 — аудиторія Telegram і Max (Mediascope)</a></li>
+        <li><a href="https://www.esafety.gov.au/sites/default/files/2026-12/SMMA-evaluation_Six-Months-on.pdf" target="_blank" rel="noopener">eSafety, 10.12.2026 — оцінка закону через пів року (PDF)</a></li>
+        <li><a href="https://neaion.com/blog/social-media-age-limits-europe" target="_blank" rel="noopener">Neaion, 30.12.2026 — вікові обмеження в Європі за країнами (вторинний огляд)</a></li>
+        <li><a href="https://ppc.land/italy-sets-15-as-its-social-media-age-then-hands-the-clock-to-brussels/" target="_blank" rel="noopener">PPC Land — чому італійський закон ще не діє</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="control">
+      <div class="fhead"><span class="no">05</span><span class="tag">Права</span></div>
+      <h2>Безпека чи контроль інформації</h2>
+      <p>Доказів, що прихильники заборони в Україні насправді прагнуть цензури, я не знайшов, тож не стверджуватиму цього. Можна перевірити інше: чи мають блокування запобіжники.</p>
+      <p>Із ними погано. Юристи Digital Security Lab Ukraine розібрали практику приблизно до травня 2023 року. Санкційні укази не містили обґрунтування блокувань, а строки сягали 10 і навіть 50 років. Їхній висновок: санкційні блокування вийшли за межі закону і стандартів свободи вираження. Водночас воєнні заходи телеком-регулятора вони вважають загалом правомірними. Саме санкційний шлях, через РНБО й указ президента, Юрчишин пропонує для Telegram.</p>
+      <p>Європейський суд з прав людини у 2020 році в справах проти Росії назвав блокування цілого сайту крайнім заходом і визнав порушенням те, що закон не захищав від свавільних наслідків. Конвенція, на яку він спирався, діє і для України, хоча під час війни держава може відступати від частини зобов’язань.</p>
+      <p>Росія показує, куди може завести цей шлях. Польський Центр східних досліджень (OSW) пише, що там онлайн-цензуру просуває насамперед ФСБ, а користувачі обережні з Max через функції стеження. Прирівнювати до цього Україну було б нечесно. У нас є відкрита дискусія і законопроєкт №11115, який заборони платформ узагалі не передбачає. Він вимагає розкрити власників, призначити представника і співпрацювати зі слідством, а за відмову передбачає штрафи й обмеження для держорганів і банків, які користуються платформою.</p>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>4 джерела</em></div><ul>
+        <li><a href="https://freespeech.dslua.org/website-blocking-in-ukraine-after-the-full-scale-invasion-transparency-issues/" target="_blank" rel="noopener">Digital Security Lab Ukraine — прозорість блокувань після вторгнення</a></li>
+        <li><a href="https://merlin.obs.coe.int/article/8956" target="_blank" rel="noopener">IRIS Merlin — справи Kharitonov та OOO Flavus проти Росії, 23.06.2020</a></li>
+        <li><a href="https://www.osw.waw.pl/en/publikacje/analyses/2026-04-17/russia-blocks-telegram-and-cracks-down-vpns" target="_blank" rel="noopener">OSW, 17.04.2026 — Росія блокує Telegram і тисне на VPN</a></li>
+        <li><a href="https://lb.ua/society/2026/03/25/729135_komitet_vru_pidtrimav.html" target="_blank" rel="noopener">LB.ua, 25.03.2026 — що передбачає законопроєкт №11115</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="deaths">
+      <div class="fhead"><span class="no">06</span><span class="tag">Порівняння</span></div>
+      <h2>Від чого гинуть українці</h2>
+      <p>Офіційної статистики смертей «через Telegram» я не знайшов, тому рядка з такою назвою в таблиці немає. Є окремі категорії, які згадують у дискусії, і є те, від чого люди гинуть щороку.</p>
+      <div class="ledger dt">
+        <div class="row hd"><div>Загинуло</div><div>Від чого</div><div>Період і примітка</div></div>
+        <div class="row"><div class="when"><b>485 296</b></div><div>Усі зареєстровані смерті. Близько 64% припадає на серцево-судинні хвороби, 15% на онкологію, 8% на травми.</div><div class="got">2025 рік. Кількість — Мін’юст, частки — МОЗ.</div></div>
+        <div class="row"><div class="when"><b>3 249</b></div><div>ДТП, з них 202 дитини</div><div class="got">2025 рік, патрульна поліція</div></div>
+        <div class="row"><div class="when"><b>≥ 114</b></div><div>Діти, вбиті війною</div><div class="got">Січень–жовтень 2026, лише підтверджені ООН випадки</div></div>
+        <div class="row"><div class="when"><b>23</b></div><div>Військові у справах про отруєння. Серед причетних 7 неповнолітніх дівчат.</div><div class="got">21 провадження; період у публікації не вказано. Скількох виконавців завербували через Telegram, не сказано.</div></div>
+        <div class="row"><div class="when"><b>немає даних</b></div><div>Дитячі самогубства</div><div class="got">Офіс генпрокурора повідомив, що самогубств і спроб у 2025 році стало на 17% більше. Абсолютного числа я не знайшов.</div></div>
+      </div>
+      <p>На більшість цих смертей держава теж може вплинути: контролем швидкості, скринінгом тиску, доступом до лікаря. У програмі «Здоров’я 40+» підвищений тиск виявили у 39% обстежених, а контролюють його лише 14,4% хворих. Окремої кампанії з указом РНБО на цю тему я не бачив.</p>
+      <p>Та робити звідси висновок «Telegram — дрібниця» не можна. Вербування — це навмисна атака ворога, і рахунок малий ще й тому, що її зривають: СБУ говорить про 153 відвернені теракти й диверсії за 2026 рік. Таблиця показує масштаб смертей, а не рівень загрози. Вона допомагає помітити, скільки уваги дістається одній причині й скільки іншим.</p>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>7 джерел</em></div><ul>
+        <li><a href="https://skilky-skilky.info/u-2025-rotsi-smertnist-mayzhe-u-3-razy-perevyshchyla-narodzhuvanist/" target="_blank" rel="noopener">«Скільки-скільки?» за даними Мін’юсту — смертність у 2025</a></li>
+        <li><a href="https://lb.ua/health/2026/12/18/789416_2025_rotsi_odne_narodzhennya.html" target="_blank" rel="noopener">LB.ua, 18.12.2026 — МОЗ про причини смерті та скринінг</a></li>
+        <li><a href="https://skilky-skilky.info/u-2025-rotsi-v-dtp-zahynulo-na-12-bilshe-ditey-nizh-torik/" target="_blank" rel="noopener">«Скільки-скільки?» за даними патрульної поліції — ДТП у 2025</a></li>
+        <li><a href="https://www.unicef.org/press-releases/child-casualties-ukraine-reach-highest-level-almost-four-years-unicef" target="_blank" rel="noopener">ЮНІСЕФ, 20.11.2026 — діти, вбиті й поранені війною</a></li>
+        <li><a href="https://espreso.tv/kryminal-vid-sotsmerezh-ta-onlayn-igor-do-pidpaliv-spetssluzhbi-rf-vtyagnuli-v-diversii-365-nepovnolitnikh-ukraintsiv" target="_blank" rel="noopener">Еспресо, листопад 2026 — отруєння військових</a></li>
+        <li><a href="https://interfax.com.ua/news/general/1110381.html" target="_blank" rel="noopener">Інтерфакс-Україна — Офіс генпрокурора про дитячі самогубства</a></li>
+        <li><a href="https://zn.ua/ukr/war/sbu-tsohorich-zapobihla-153-teraktam-i-diversijam-poklad.html" target="_blank" rel="noopener">ZN.ua, грудень 2026 — 153 відвернені теракти й диверсії</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="fair">
+      <div class="fhead"><span class="no">07</span><span class="tag">Інша сторона</span></div>
+      <h2>Найсильніші аргументи за заборону</h2>
+      <ul class="plus">
+        <li><b>Telegram справді домінує.</b> 88% онлайн-випадків у європейському звіті й 30 із 41 в українському підрахунку важко списати на випадок.</li>
+        <li><b>Платформа не відповідає.</b> Центр протидії дезінформації каже, що на офіційні листи відповіді не отримав. За словами Юрчишина, Discord, TikTok, Meta і Google на запити влади реагують.</li>
+        <li><b>Незручність працює.</b> Історія з «ВКонтакте» показала, що навіть дірява заборона різко знижує активність. Якщо куратору доведеться шукати дітей на платформах, які співпрацюють зі слідством, його може бути легше зловити.</li>
+        <li><b>Замінники є.</b> Для тривог існують окремі застосунки, для офіційних новин — канали в інших месенджерах.</li>
+      </ul>
+      <p>Третій аргумент я вважаю найсерйознішим. Спростувати його даними не можу, але й підтвердження саме для вербування не бачив. Водночас проти повної заборони висловлюються і люди з системи. Нєбитов, який назвав цифру 82%, вважає блокування тимчасовим заходом: російські спецслужби швидко пристосуються. Він пропонує деанонімізацію користувачів. Клименко сказав коротше: «Будь-що заборонене заборонити неможливо».</p>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>4 джерела</em></div><ul>
+        <li><a href="https://dev.ua/en/news/tspd-telegram-1795603279" target="_blank" rel="noopener">dev.ua, 25.11.2026 — ЦПД про відсутність відповіді від Telegram</a></li>
+        <li><a href="https://english.nv.ua/nation/ukraine-should-block-telegram-yurchyshyn-says-after-tsybulska-tragedy-50670399.html" target="_blank" rel="noopener">NV, грудень 2026 — аргументи Юрчишина за блокування</a></li>
+        <li><a href="https://suspilne.media/1325877-nacpolicia-82-rozkritih-teraktiv-v-ukraini-vcineno-ludmi-zaverbovanimi-cerez-telegram/" target="_blank" rel="noopener">Суспільне, 08.06.2026 — Нєбитов про 82% і про блокування</a></li>
+        <li><a href="https://weukraine.tv/novyny/polovina-diversij-cherez-telegram-mvs-i-sbu-vistupili-za-vrehuljuvannja-mesendzhera" target="_blank" rel="noopener">«Ми — Україна» — Клименко про заборону, брифінг 23.02.2026</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="todo">
+      <div class="fhead"><span class="no">08</span><span class="tag">Пропозиції</span></div>
+      <h2>Що робити</h2>
+      <p>Далі мої оцінки, а не встановлені факти.</p>
+      <ul class="plus">
+        <li><b>Опублікувати методику.</b> СБУ і Нацполіція мають показати, скільки справ пораховано, за який період і що означає «через Telegram»: перший контакт, інструктаж чи оплату. Для цього не треба розкривати матеріали слідства.</li>
+        <li><b>Рахувати платформу першого контакту.</b> Якщо дітей знаходять в іграх, а в месенджері лише дають завдання, профілактика має починатися з ігор.</li>
+        <li><b>Проголосувати за вимоги до платформ.</b> Законопроєкт №11115 лежить із 2024 року. Він дає змогу перевірити м’якший інструмент раніше, ніж братися за крайній.</li>
+        <li><b>Якщо все-таки блокувати, то з умовами.</b> Обґрунтування, строк, судовий контроль і публічний замір через пів року: чи поменшало завербованих. Австралія свій закон заміряла, ми теж можемо.</li>
+        <li><b>Говорити з дітьми.</b> За лютневими даними МВС, 122 дитини самі повідомили поліції про пропозиції вербувальників. Це працює вже зараз і без жодного блокування.</li>
+      </ul>
+      <div class="note"><div class="lab">// Якщо потрібна допомога</div><p>Дитина отримала дивне «завдання» або погрози: поліція, <b>102</b>. Якщо важко тобі або твоїй дитині: дитяча гаряча лінія, <b>116 111</b> або <b>0 800 500 225</b>.</p></div>
+      <div class="src"><div class="sh"><span>// Де перевірити</span><em>2 джерела</em></div><ul>
+        <li><a href="https://www.kmu.gov.ua/news/ihor-klymenko-my-robymo-vse-dlia-toho-shchob-voroh-ne-mih-vykorystovuvaty-nashykh-hromadian-u-zlochynnykh-tsiliakh" target="_blank" rel="noopener">Кабмін, 23.02.2026 — Клименко про 122 звернення дітей</a></li>
+        <li><a href="https://www.radiosvoboda.org/a/divchynka-tereza-zahybel-telehram/33925750.html" target="_blank" rel="noopener">Радіо Свобода, грудень 2026 — гарячі лінії та статус №11115</a></li>
+      </ul></div>
+    </section>
+
+    <section class="file" id="outro">
+      <div class="fhead"><span class="no">∎</span><span class="tag">Підсумок</span></div>
+      <h2>Мій висновок</h2>
+      <div class="final"><p>Telegram — головний відомий канал вербування, але цифра 90% публічно не доведена, а доказів, що заборона зменшить вербування, я не знайшов. Чи перейдуть вербувальники деінде, даними поки не довести. Але в Європі, де шлях вербування відомий, у 44% випадків вони обійшлися особистим контактом.</p></div>
+      <h3>Читайте також на CODE38</h3>
+      <ul class="dash">
+        <li><a href="https://code38.com.ua/articles/geopolitics/eu-vetoes.html">Вето як товар: хто, як і за яку ціну гальмував Україну в ЄС</a></li>
+        <li><a href="https://code38.com.ua/articles/geopolitics/realpolitik.html">Геополітика без рожевих окулярів</a></li>
+      </ul>
+    </section>
+
+    <section class="file" id="sources">
+      <div class="fhead"><span class="no">→</span><span class="tag">Повний список</span></div>
+      <h2>Джерела</h2>
+      <p>Усі посилання переглянуто 30 грудня 2026 року.</p>
+      <ol class="all"><li><a href="https://censor.net/ua/resonance/4040158/do-90-verbuvannia-ditei-dlia-teraktiv-suitsydiv-ta-otruiennia-viiskovykh-zdiisniuietsia-cherez" target="_blank" rel="noopener">«Цензор.НЕТ», 23.12.2026 — слова Юрчишина і Богдана</a></li>
+<li><a href="https://suspilne.media/1325877-nacpolicia-82-rozkritih-teraktiv-v-ukraini-vcineno-ludmi-zaverbovanimi-cerez-telegram/" target="_blank" rel="noopener">Суспільне, 08.06.2026 — Нєбитов про 82% і про блокування</a></li>
+<li><a href="https://www.rbc.ua/rus/news/chvert-zatrimanih-pidlitki-natspolitsiya-1780927760.html" target="_blank" rel="noopener">РБК-Україна, 08.06.2026 — 22 теракти, 18 розкрито</a></li>
+<li><a href="https://weukraine.tv/novyny/polovina-diversij-cherez-telegram-mvs-i-sbu-vistupili-za-vrehuljuvannja-mesendzhera" target="_blank" rel="noopener">«Ми — Україна» — Клименко про «десь половину», брифінг 23.02.2026</a></li>
+<li><a href="https://lb.ua/blog/yaroslav_yurchyshyn/791810_skilki_sche_ditey_mi_maiemo.html" target="_blank" rel="noopener">LB.ua, блог Юрчишина, грудень 2026 — 30 із 41 випадку</a></li>
+<li><a href="https://imi.org.ua/news/yurchyshyn-ofis-prezydenta-zablokuvav-dokumenty-sbu-gur-ta-natspolitsiyi-shchodo-sanktsij-proty-telegram" target="_blank" rel="noopener">ІМІ, 23.12.2026 — «100% справ СБУ» та хронологія дискусії</a></li>
+<li><a href="https://www.radiosvoboda.org/a/news-pidlitky-verbuvannia-spetssluzhby-rosiyi/33907605.html" target="_blank" rel="noopener">Радіо Свобода, листопад 2026 — відповіді СБУ та Офісу генпрокурора</a></li>
+<li><a href="https://fakty.com.ua/ua/proisshestvija/20260324-zaverbuvali-cherez-onlajn-gru-ogolosheno-pidozru-vikonavczyu-teraktu-v-buchi/" target="_blank" rel="noopener">Факти ICTV, 24.03.2026 — Буча</a></li>
+<li><a href="https://kyiv24.news/news/terakt-na-zakarpatti-pidlitka-yakyj-vlashtuvav-strilyanynu-zaverbuvaly-rosiyany-cherez-onlajn-gru" target="_blank" rel="noopener">Київ24 — Чоп, заява поліції Закарпаття</a></li>
+<li><a href="https://www.irishtimes.com/world/middle-east/2026/06/08/teenagers-enlisted-as-agents-of-mayhem-by-russia-and-iran/" target="_blank" rel="noopener">Financial Times / Irish Times, 08.06.2026 — підлітки-агенти</a></li>
+<li><a href="https://texty.org.ua/fragments/117314/rosiya-zaverbuvala-pidlitkiv-dlya-teraktiv-u-dvox-ukrayinskyx-shkolax-sbu-ta-nacpoliciya-zapobihly-masovym-ubyvstvam-foto/" target="_blank" rel="noopener">Texty.org.ua, 23.04.2026 — підготовка терактів у школах</a></li>
+<li><a href="https://www.slidstvo.info/news/v-ukraini-doslidyly-tsykl-verbuvannia-ditey-80-nepovnolitnikh-vykonuvaly-zavdannia-cherez-hroshi/" target="_blank" rel="noopener">Слідство.Інфо, 25.09.2026 — дослідження циклу вербування дітей</a></li>
+<li><a href="https://icct.nl/sites/default/files/2025-09/Russia%20Crime%20Terror%20Nexus_Criminality%20as%20a%20Tool.pdf" target="_blank" rel="noopener">ICCT/GLOBSEC, вересень 2025 — Russia’s Crime–Terror Nexus (PDF)</a></li>
+<li><a href="https://www.justice.gov/archives/opa/pr/two-rt-employees-indicted-covertly-funding-and-directing-us-company-published-thousands" target="_blank" rel="noopener">Мін’юст США, 04.09.2024 — обвинувачення працівникам RT</a></li>
+<li><a href="https://checkfirst.network/?p=2847" target="_blank" rel="noopener">CheckFirst, січень 2025 — Influence by Design</a></li>
+<li><a href="https://www.npr.org/2024/09/04/nx-s1-5100329/us-russia-election-interference-bots-2024" target="_blank" rel="noopener">NPR, 04.09.2024 — Doppelganger і 32 домени</a></li>
+<li><a href="https://www.wilsoncenter.org/blog-post/operation-denver-kgb-and-stasi-disinformation-regarding-aids" target="_blank" rel="noopener">Wilson Center — операція «Денвер», документи КДБ і Штазі</a></li>
+<li><a href="https://jop.blogs.uni-hamburg.de/?p=888" target="_blank" rel="noopener">Є. Головченко, блог The Journal of Politics — ефект блокування «ВКонтакте»</a></li>
+<li><a href="https://www.advanced-television.com/2025/08/07/report-auditing-the-eus-ban-of-russian-state-media/" target="_blank" rel="noopener">Advanced Television, 07.08.2025 — аудит ISD щодо заборони російських медіа в ЄС</a></li>
+<li><a href="https://www.isdglobal.org/digital-dispatch/the-achilles-heel-of-eus-media-sanctions-reassessing-rt-deutsch-access-ahead-of-germanys-2025-federal-election/" target="_blank" rel="noopener">ISD, лютий 2025 — дзеркала RT Deutsch</a></li>
+<li><a href="https://finance.yahoo.com/media-advertising/articles/telegram-loses-more-half-daily-135123130.html" target="_blank" rel="noopener">bne IntelliNews / Yahoo, 26.12.2026 — аудиторія Telegram і Max (Mediascope)</a></li>
+<li><a href="https://www.esafety.gov.au/sites/default/files/2026-12/SMMA-evaluation_Six-Months-on.pdf" target="_blank" rel="noopener">eSafety, 10.12.2026 — оцінка закону через пів року (PDF)</a></li>
+<li><a href="https://neaion.com/blog/social-media-age-limits-europe" target="_blank" rel="noopener">Neaion, 30.12.2026 — вікові обмеження в Європі за країнами (вторинний огляд)</a></li>
+<li><a href="https://ppc.land/italy-sets-15-as-its-social-media-age-then-hands-the-clock-to-brussels/" target="_blank" rel="noopener">PPC Land — чому італійський закон ще не діє</a></li>
+<li><a href="https://freespeech.dslua.org/website-blocking-in-ukraine-after-the-full-scale-invasion-transparency-issues/" target="_blank" rel="noopener">Digital Security Lab Ukraine — прозорість блокувань після вторгнення</a></li>
+<li><a href="https://merlin.obs.coe.int/article/8956" target="_blank" rel="noopener">IRIS Merlin — справи Kharitonov та OOO Flavus проти Росії, 23.06.2020</a></li>
+<li><a href="https://www.osw.waw.pl/en/publikacje/analyses/2026-04-17/russia-blocks-telegram-and-cracks-down-vpns" target="_blank" rel="noopener">OSW, 17.04.2026 — Росія блокує Telegram і тисне на VPN</a></li>
+<li><a href="https://lb.ua/society/2026/03/25/729135_komitet_vru_pidtrimav.html" target="_blank" rel="noopener">LB.ua, 25.03.2026 — що передбачає законопроєкт №11115</a></li>
+<li><a href="https://skilky-skilky.info/u-2025-rotsi-smertnist-mayzhe-u-3-razy-perevyshchyla-narodzhuvanist/" target="_blank" rel="noopener">«Скільки-скільки?» за даними Мін’юсту — смертність у 2025</a></li>
+<li><a href="https://lb.ua/health/2026/12/18/789416_2025_rotsi_odne_narodzhennya.html" target="_blank" rel="noopener">LB.ua, 18.12.2026 — МОЗ про причини смерті та скринінг</a></li>
+<li><a href="https://skilky-skilky.info/u-2025-rotsi-v-dtp-zahynulo-na-12-bilshe-ditey-nizh-torik/" target="_blank" rel="noopener">«Скільки-скільки?» за даними патрульної поліції — ДТП у 2025</a></li>
+<li><a href="https://www.unicef.org/press-releases/child-casualties-ukraine-reach-highest-level-almost-four-years-unicef" target="_blank" rel="noopener">ЮНІСЕФ, 20.11.2026 — діти, вбиті й поранені війною</a></li>
+<li><a href="https://espreso.tv/kryminal-vid-sotsmerezh-ta-onlayn-igor-do-pidpaliv-spetssluzhbi-rf-vtyagnuli-v-diversii-365-nepovnolitnikh-ukraintsiv" target="_blank" rel="noopener">Еспресо, листопад 2026 — отруєння військових</a></li>
+<li><a href="https://interfax.com.ua/news/general/1110381.html" target="_blank" rel="noopener">Інтерфакс-Україна — Офіс генпрокурора про дитячі самогубства</a></li>
+<li><a href="https://zn.ua/ukr/war/sbu-tsohorich-zapobihla-153-teraktam-i-diversijam-poklad.html" target="_blank" rel="noopener">ZN.ua, грудень 2026 — 153 відвернені теракти й диверсії</a></li>
+<li><a href="https://dev.ua/en/news/tspd-telegram-1795603279" target="_blank" rel="noopener">dev.ua, 25.11.2026 — ЦПД про відсутність відповіді від Telegram</a></li>
+<li><a href="https://english.nv.ua/nation/ukraine-should-block-telegram-yurchyshyn-says-after-tsybulska-tragedy-50670399.html" target="_blank" rel="noopener">NV, грудень 2026 — аргументи Юрчишина за блокування</a></li>
+<li><a href="https://www.kmu.gov.ua/news/ihor-klymenko-my-robymo-vse-dlia-toho-shchob-voroh-ne-mih-vykorystovuvaty-nashykh-hromadian-u-zlochynnykh-tsiliakh" target="_blank" rel="noopener">Кабмін, 23.02.2026 — Клименко про 122 звернення дітей</a></li>
+<li><a href="https://www.radiosvoboda.org/a/divchynka-tereza-zahybel-telehram/33925750.html" target="_blank" rel="noopener">Радіо Свобода, грудень 2026 — гарячі лінії та статус №11115</a></li></ol>
+    </section>
+  </main>
+</div>
+
+<footer><div class="in">
+  <div><b>vadim.li</b> — CODE38, аналітика</div>
+  <div>Передрук і цитування — за погодженням з автором: <b>vadim.li@gmail.com</b></div>
+</div></footer>
+<script>
+(function(){
+  var bar=document.getElementById('progress'),links=[].slice.call(document.querySelectorAll('nav.toc a')),
+      secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function f(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,c=0;
+    bar.style.width=(m>0?h.scrollTop/m*100:0)+'%';
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<140)c=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===c)});}
+  window.addEventListener('scroll',f,{passive:true});f();
+})();
+</script>
+<script src="../../assets/articles.js?v=550d1577"></script>
+<script src="../../assets/site-nav.js?v=1e1226d2"></script>
+</body>
+</html>
